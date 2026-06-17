@@ -16,7 +16,7 @@ import {
 
 function DeletePolicyContent() {
   const searchParams = useSearchParams();
-  const userId = searchParams.get("id");
+  const userId = searchParams.get("user_id");
 
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<{
