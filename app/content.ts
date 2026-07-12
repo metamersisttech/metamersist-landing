@@ -153,7 +153,8 @@ export const footer = {
   tagline: "Technology for impact.",
   linkColumns: [
     [
-      { label: "FarmerApp", href: "/farmerapp/privacy-policy" },
+      { label: "FarmerApp Privacy", href: "/farmerapp/privacy-policy" },
+      { label: "LegalMind Privacy", href: "/legalmind/privacy-policy" },
       { label: "About Us", href: "#about" },
       { label: "Contact", href: "#contact" },
     ],
