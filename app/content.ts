@@ -155,6 +155,7 @@ export const footer = {
     [
       { label: "FarmerApp Privacy", href: "/farmerapp/privacy-policy" },
       { label: "LegalMind Privacy", href: "/legalmind/privacy-policy" },
+      { label: "Flayr Privacy", href: "/flayr/privacy-policy" },
       { label: "About Us", href: "#about" },
       { label: "Contact", href: "#contact" },
     ],
