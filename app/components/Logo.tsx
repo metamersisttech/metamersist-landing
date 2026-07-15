@@ -11,7 +11,7 @@ export function Logo({ className = "" }: { className?: string }) {
         className="h-12 w-12"
       />
       <div className="flex flex-col">
-        <span className="font-semibold text-base tracking-tight">Metamersist</span>
+        <span className="font-semibold text-base tracking-tight">MetaMersist</span>
         <span className="font-semibold text-gray-500 text-base tracking-tight">Technologies</span>
       </div>
     </div>

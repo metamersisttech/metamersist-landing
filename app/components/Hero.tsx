@@ -116,9 +116,9 @@ export function Hero() {
                 <nav className="space-y-1">
                   <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-sky/10 text-sky font-medium">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18" />
                     </svg>
-                    <span className="text-sm">Products</span>
+                    <span className="text-sm">AI Models</span>
                   </div>
                   <div className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -147,19 +147,38 @@ export function Hero() {
                 {/* Header */}
                 <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-gray-100">
                   <div>
-                    <h2 className="text-lg font-semibold text-gray-900">Products</h2>
-                    <p className="text-sm text-gray-500">4 products · 2.4K+ users · All active</p>
+                    <h2 className="text-lg font-semibold text-gray-900">AI Models</h2>
+                    <p className="text-sm text-gray-500">3 models · 2.4K+ users · GPU-accelerated</p>
                   </div>
                   <button className="hidden sm:flex items-center gap-2 px-4 py-2 bg-sky text-white text-sm font-medium rounded-lg hover:bg-sky-600 transition-colors">
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                     </svg>
-                    New Product
+                    Deploy Model
                   </button>
                 </div>
 
-                {/* Product cards */}
+                {/* Model cards */}
                 <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+                  {/* LegalMind */}
+                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-3 mb-2">
+                        <h3 className="font-semibold text-gray-900">LegalMind AI</h3>
+                        <span className="px-2 py-0.5 text-xs font-medium bg-green-100 text-green-700 rounded-full">Live</span>
+                      </div>
+                      <p className="text-sm text-gray-500 mb-2">RAG · Indian legal corpus · LangGraph agents</p>
+                      <div className="flex flex-wrap gap-2">
+                        <span className="px-2 py-1 text-xs bg-indigo-100 text-indigo-700 rounded-full">RAG</span>
+                        <span className="px-2 py-1 text-xs bg-purple-100 text-purple-700 rounded-full">LangGraph</span>
+                        <span className="px-2 py-1 text-xs bg-green-100 text-green-700 rounded-full">Live</span>
+                      </div>
+                    </div>
+                    <div className="hidden sm:flex flex-col items-end ml-4">
+                      <button className="mt-2 text-sm text-sky font-medium hover:underline">View →</button>
+                    </div>
+                  </div>
+
                   {/* FarmerApp */}
                   <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
                     <div className="flex-1 min-w-0">
@@ -167,57 +186,34 @@ export function Hero() {
                         <h3 className="font-semibold text-gray-900">FarmerApp</h3>
                         <span className="px-2 py-0.5 text-xs font-medium bg-green-100 text-green-700 rounded-full">Live</span>
                       </div>
-                      <p className="text-sm text-gray-500 mb-2">2,400+ active farmers across Maharashtra</p>
+                      <p className="text-sm text-gray-500 mb-2">2,400+ farmers · livestock marketplace · Maharashtra</p>
                       <div className="flex flex-wrap gap-2">
                         <span className="px-2 py-1 text-xs bg-sky/10 text-sky rounded-full">Marketplace</span>
-                        <span className="px-2 py-1 text-xs bg-purple-100 text-purple-700 rounded-full">AI</span>
-                        <span className="px-2 py-1 text-xs bg-green-100 text-green-700 rounded-full">Live</span>
+                        <span className="px-2 py-1 text-xs bg-amber-100 text-amber-700 rounded-full">AI Roadmap</span>
                       </div>
                     </div>
                     <div className="hidden sm:flex flex-col items-end ml-4">
-                      <div className="text-2xl font-bold text-gray-900">92</div>
-                      <div className="text-xs text-green-600 font-medium">↑42%</div>
+                      <div className="text-2xl font-bold text-gray-900">2.4K</div>
+                      <div className="text-xs text-green-600 font-medium">active users</div>
                       <button className="mt-2 text-sm text-sky font-medium hover:underline">View →</button>
                     </div>
                   </div>
 
-                  {/* Flyr */}
+                  {/* AgriInsights */}
                   <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-3 mb-2">
-                        <h3 className="font-semibold text-gray-900">Flyr</h3>
+                        <h3 className="font-semibold text-gray-900">AgriInsights</h3>
                         <span className="px-2 py-0.5 text-xs font-medium bg-amber-100 text-amber-700 rounded-full">Soon</span>
                       </div>
-                      <p className="text-sm text-gray-500 mb-2">Social connection platform for communities</p>
+                      <p className="text-sm text-gray-500 mb-2">Crop advisory · weather intelligence · deep learning</p>
                       <div className="flex flex-wrap gap-2">
-                        <span className="px-2 py-1 text-xs bg-pink-100 text-pink-700 rounded-full">Social</span>
-                        <span className="px-2 py-1 text-xs bg-orange-100 text-orange-700 rounded-full">Events</span>
+                        <span className="px-2 py-1 text-xs bg-orange-100 text-orange-700 rounded-full">LLM</span>
+                        <span className="px-2 py-1 text-xs bg-green-100 text-green-700 rounded-full">Coming Soon</span>
                       </div>
                     </div>
                     <div className="hidden sm:flex flex-col items-end ml-4">
-                      <div className="text-2xl font-bold text-gray-900">74</div>
-                      <div className="text-xs text-green-600 font-medium">↑18%</div>
-                      <span className="mt-2 text-sm text-amber-600 font-medium">Coming Soon</span>
-                    </div>
-                  </div>
-
-                  {/* AI Lawyer */}
-                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-3 mb-2">
-                        <h3 className="font-semibold text-gray-900">AI Lawyer</h3>
-                        <span className="px-2 py-0.5 text-xs font-medium bg-blue-100 text-blue-700 rounded-full">Beta</span>
-                      </div>
-                      <p className="text-sm text-gray-500 mb-2">Legal guidance accessible for everyone</p>
-                      <div className="flex flex-wrap gap-2">
-                        <span className="px-2 py-1 text-xs bg-indigo-100 text-indigo-700 rounded-full">Legal</span>
-                        <span className="px-2 py-1 text-xs bg-purple-100 text-purple-700 rounded-full">AI</span>
-                      </div>
-                    </div>
-                    <div className="hidden sm:flex flex-col items-end ml-4">
-                      <div className="text-2xl font-bold text-gray-900">61</div>
-                      <div className="text-xs text-green-600 font-medium">↑6%</div>
-                      <span className="mt-2 text-sm text-blue-600 font-medium">Beta Access</span>
+                      <span className="mt-2 text-sm text-amber-600 font-medium">In Development</span>
                     </div>
                   </div>
                 </div>
@@ -225,7 +221,7 @@ export function Hero() {
                 {/* Status bar */}
                 <div className="flex items-center gap-2 px-4 sm:px-6 py-3 border-t border-gray-100 bg-gray-50">
                   <div className="w-2 h-2 rounded-full bg-green-500" />
-                  <span className="text-xs text-gray-600">All systems operational</span>
+                  <span className="text-xs text-gray-600">GPU inference active</span>
                 </div>
               </div>
             </div>

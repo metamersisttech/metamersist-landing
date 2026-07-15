@@ -35,10 +35,10 @@ export function Footer() {
       <div className="py-12 lg:py-16 text-center border-b border-foreground/10">
         <div className="mx-auto max-w-3xl px-6">
           <h3 className="text-2xl lg:text-3xl font-semibold text-foreground mb-4">
-            Ready to transform your data?
+            Ready to deploy AI at scale?
           </h3>
           <p className="text-text-muted mb-8 text-lg">
-            Join thousands of farmers and enterprises already using MetaMersist.
+            Join farmers and enterprises already running on MetaMersist&apos;s AI infrastructure.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a

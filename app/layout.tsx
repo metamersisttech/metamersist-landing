@@ -13,31 +13,38 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Metamersist | Smart Technology, Real Impact",
+  title: "MetaMersist | AI-Powered AgriTech & LegalTech Platform",
   description:
-    "Purpose-driven AI-powered software solutions empowering farmers, cooperatives, and agri-businesses across India. Transforming agriculture through technology.",
+    "MetaMersist builds GPU-accelerated AI platforms — computer vision for agri, fine-tuned LLMs for legal, and deep learning for crop advisory. AI startup from India.",
   keywords: [
-    "agritech",
+    "AI startup India",
+    "deep learning",
+    "computer vision",
+    "LLM fine-tuning",
+    "GPU acceleration",
+    "machine learning",
+    "NLP",
+    "PyTorch",
+    "agritech AI",
+    "legaltech AI",
     "agriculture technology",
-    "farmer tools",
-    "livestock management",
-    "AI for agriculture",
-    "India agritech",
+    "livestock AI",
+    "crop advisory AI",
   ],
-  authors: [{ name: "Metamersist Technologies Pvt. Ltd." }],
+  authors: [{ name: "MetaMersist Technologies Pvt. Ltd." }],
   openGraph: {
-    title: "Metamersist | Smart Technology, Real Impact",
+    title: "MetaMersist | AI-Powered AgriTech & LegalTech Platform",
     description:
-      "Purpose-driven AI-powered software solutions empowering farmers, cooperatives, and agri-businesses across India.",
+      "GPU-accelerated AI platforms — computer vision for agri, fine-tuned LLMs for legal, and deep learning for crop advisory. AI startup from India.",
     type: "website",
     locale: "en_IN",
-    siteName: "Metamersist",
+    siteName: "MetaMersist",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Metamersist | Smart Technology, Real Impact",
+    title: "MetaMersist | AI-Powered AgriTech & LegalTech Platform",
     description:
-      "Purpose-driven AI-powered software solutions empowering farmers, cooperatives, and agri-businesses across India.",
+      "GPU-accelerated AI platforms — computer vision for agri, fine-tuned LLMs for legal, and deep learning for crop advisory. AI startup from India.",
   },
 };
 

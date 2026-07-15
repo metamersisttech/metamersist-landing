@@ -3,18 +3,15 @@ import {
   Users,
   Scale,
   BarChart3,
-  MousePointerClick,
-  Sparkles,
-  Target,
-  HeartHandshake,
   Brain,
   BadgeCheck,
-  Store,
   Cpu,
-  Beef,
-  Stethoscope,
-  Wallet,
-  CloudSun,
+  Eye,
+  Code2,
+  Zap,
+  TrendingUp,
+  Network,
+  Rocket,
 } from "lucide-react";
 
 export const navigation = {
@@ -23,50 +20,50 @@ export const navigation = {
     { label: "About Us", href: "#about" },
     { label: "Contact", href: "#contact" },
   ],
-  signIn: { label: "Sign in", href: "#signin" },
-  cta: { label: "Get Started", href: "#demo" },
+  signIn: { label: "Contact", href: "#contact" },
+  cta: { label: "Get Started", href: "#solutions" },
 };
 
 export const hero = {
-  badge: "Now Live — FarmerApp, Flyr & AI-Powered Solutions",
-  badgeMobile: "Now Live — Our Solutions",
-  headline: "Technology that transforms.",
-  rotatingWords: ["Agriculture.", "Communities.", "Lives.", "Tomorrow."],
+  badge: "Now Live — LegalMind AI · RAG · LangGraph Agents · AgriAI",
+  badgeMobile: "Now Live — AI-Powered Products",
+  headline: "AI that transforms.",
+  rotatingWords: ["Precision Farming.", "Legal AI.", "Intelligent Agents.", "Real Impact."],
   subheading:
-    "Intelligent platforms that empower farmers and enterprises. Purpose-driven. AI-powered. Human-centered.",
+    "LLM-powered AI platforms for agriculture and legal access. Conversational agents, intelligent retrieval, and data-driven insights — built to scale across India.",
   primaryCta: { label: "Explore Solutions", href: "#solutions" },
   secondaryCta: { label: "Contact Us", href: "#contact" },
   dashboard: {
-    title: "MetaMersist Platform",
-    subtitle: "Empowering communities",
+    title: "MetaMersist AI Platform",
+    subtitle: "GPU-accelerated models",
     metrics: [
-      { label: "FarmerApp Users", value: "+2.4K" },
-      { label: "Active Projects", value: "4" },
-      { label: "Impact", value: "Rural India" },
-      { label: "AI Models", value: "6+" },
+      { label: "AI Models Live", value: "6+" },
+      { label: "Active Users", value: "2.4K+" },
+      { label: "Avg Inference", value: "<500ms" },
+      { label: "GPU-Trained", value: "100%" },
     ],
   },
 };
 
 export const featureIntro = {
   headline: {
-    before: "Built for people,",
-    emojis: ["🌾", "🤝", "💡"],
-    after: "not just processes.",
+    before: "Built on AI,",
+    emojis: ["🧠", "⚡", "🔬"],
+    after: "not just software.",
   },
   features: [
-    { icon: MousePointerClick, text: "Farmer-first design from day one." },
-    { icon: Users, text: "Connecting communities through technology." },
-    { icon: Sparkles, text: "Scaling impact, one solution at a time." },
+    { icon: Brain, text: "LangGraph-powered AI agents that reason across legal and agricultural knowledge." },
+    { icon: Eye, text: "Intelligent retrieval that surfaces answers from decades of Indian legal precedents." },
+    { icon: Code2, text: "RAG-powered language AI making expert legal guidance accessible in plain language." },
   ],
 };
 
 export const products = {
-  badge: "Our Solutions",
+  badge: "Our AI Products",
   badgeColor: "orange" as const,
-  title: "Products Built with Purpose",
+  title: "AI Built for Real Problems",
   description:
-    "From rural farms to urban enterprises, our platforms solve real problems for real people.",
+    "From farm to courtroom, our GPU-accelerated models solve the problems traditional software can't.",
   ctaText: "Learn More",
   ctaHref: "#about",
   cards: [
@@ -74,75 +71,75 @@ export const products = {
       icon: Tractor,
       title: "FarmerApp",
       description:
-        "Buy, sell, and trade livestock with transparency. Direct market access for farmers, no middlemen.",
+        "Direct livestock marketplace for farmers — no middlemen, transparent pricing, and fair market access. AI-powered features including disease detection and price forecasting on the roadmap.",
       bgColor: "bg-sky-100",
     },
     {
       icon: Users,
       title: "Flyr",
       description:
-        "Bringing friends and family together. Plan meetups, share moments, and stay connected.",
+        "AI-powered social platform that learns your preferences to suggest meetups, events, and connections that matter to you.",
       bgColor: "bg-purple-100",
     },
     {
       icon: Scale,
-      title: "AI Lawyer",
+      title: "LegalMind AI",
       description:
-        "Affordable legal guidance powered by AI. Draft cases, get advice, and prepare arguments — accessible to all.",
+        "RAG-powered legal AI with LangGraph agents, indexing the Indian legal corpus. Draft cases, retrieve precedents, and get citation-backed answers — no lawyer required.",
       bgColor: "bg-emerald-100",
     },
     {
       icon: BarChart3,
       title: "AgriInsights",
       description:
-        "AI-driven crop advisory, weather forecasts, and market intelligence for smarter farming decisions.",
+        "AI-powered crop advisory analyzing satellite imagery, soil profiles, and weather data to recommend the right crop at the right time. In development.",
       bgColor: "bg-amber-100",
     },
   ],
 };
 
 export const featureSection = {
-  badge: "Our Mission",
+  badge: "Our Technology",
   badgeColor: "purple" as const,
-  title: "Farmer First — Our Core Pillar",
+  title: "AI-First — Built on Intelligent Agents",
   description:
-    "Our platform is built with farmers at the center. We provide tools that bridge knowledge gaps, reduce dependency on middlemen, and unlock access to critical services — from weather forecasting to financial literacy.",
+    "Every product is AI-native. LangGraph-powered legal agents, RAG-based intelligent retrieval, and conversational AI — built to serve agriculture and legal sectors across India, and scaling toward GPU inference.",
   ctaText: "Learn More",
   ctaHref: "#about",
   features: [
-    { icon: Store, label: "Direct Market Access" },
-    { icon: Cpu, label: "AI-Powered Insights" },
-    { icon: Beef, label: "Livestock Trading" },
-    { icon: Stethoscope, label: "Disease Prediction" },
-    { icon: Wallet, label: "Financial Tools" },
-    { icon: CloudSun, label: "Weather Forecasting" },
+    { icon: Eye, label: "Computer Vision" },
+    { icon: Code2, label: "LLM Fine-tuning" },
+    { icon: Zap, label: "Real-Time Inference" },
+    { icon: TrendingUp, label: "Predictive Models" },
+    { icon: Cpu, label: "GPU Acceleration" },
+    { icon: Network, label: "Edge Deployment" },
   ],
 };
 
 export const getStarted = {
   headline: {
-    main: "Ready to make an impact?",
+    main: "Ready to build with AI?",
     sub: "Partner with us today.",
   },
   features: [
     {
-      title: "Purpose-Driven",
-      description: "Every solution designed to create real-world impact.",
-      icon: Target,
+      title: "GPU-Ready",
+      description: "Architecture designed for GPU-scale inference — built to move from API to self-hosted LLMs via NIM.",
+      icon: Cpu,
     },
     {
-      title: "Accessible",
-      description: "Technology that reaches underserved communities.",
-      icon: HeartHandshake,
+      title: "Production AI",
+      description: "Live AI pipelines in production — LangGraph agents and RAG retrieval serving real users today.",
+      icon: Rocket,
     },
     {
       title: "AI-Powered",
-      description: "Intelligent platforms that learn and adapt with you.",
+      description: "Intelligent models that learn, adapt, and improve with every user interaction.",
       icon: Brain,
     },
     {
       title: "Expert Team",
-      description: "15+ years of enterprise, fintech & agritech expertise.",
+      description: "15+ years of enterprise, fintech & deep learning expertise.",
       icon: BadgeCheck,
     },
   ],
@@ -150,7 +147,7 @@ export const getStarted = {
 };
 
 export const footer = {
-  tagline: "Technology for impact.",
+  tagline: "AI that creates impact.",
   linkColumns: [
     [
       { label: "FarmerApp Privacy", href: "/farmerapp/privacy-policy" },
