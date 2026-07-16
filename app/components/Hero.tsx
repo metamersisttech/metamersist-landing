@@ -5,32 +5,7 @@ import { hero } from "../content";
 
 type Phase = "visible" | "out" | "in";
 
-function AnimatedWord() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [phase, setPhase] = useState<Phase>("visible");
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      // Exit: slide up + blur + fade
-      setPhase("out");
-
-      setTimeout(() => {
-        // Swap word and snap to below (no transition)
-        setCurrentIndex((prev) => (prev + 1) % hero.rotatingWords.length);
-        setPhase("in");
-
-        // Two rAFs ensure the browser paints the "in" snap before entering
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            setPhase("visible");
-          });
-        });
-      }, 380);
-    }, 3200);
-
-    return () => clearInterval(interval);
-  }, []);
-
+function AnimatedWord({ phase, currentIndex }: { phase: Phase; currentIndex: number }) {
   const style: React.CSSProperties =
     phase === "in"
       ? {
@@ -55,7 +30,36 @@ function AnimatedWord() {
   );
 }
 
+function useHeadlineAnimation() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [phase, setPhase] = useState<Phase>("visible");
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setPhase("out");
+
+      setTimeout(() => {
+        setCurrentIndex((prev) => (prev + 1) % hero.rotatingWords.length);
+        setPhase("in");
+
+        // Double rAF forces browser to paint the snap position before transitioning
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            setPhase("visible");
+          });
+        });
+      }, 400);
+    }, 3200);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  return { phase, currentIndex };
+}
+
 export function Hero() {
+  const { phase, currentIndex } = useHeadlineAnimation();
+
   return (
     <section className="min-h-[100dvh] flex flex-col items-center justify-center md:pt-24 pb-12">
       <div className="mx-auto max-w-5xl px-6 lg:px-8 text-center py-8">
@@ -79,8 +83,16 @@ export function Hero() {
 
         {/* Main headline with inline rotating word */}
         <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight leading-[1.15] mb-8">
-          {hero.headline}{" "}
-          <AnimatedWord />
+          <span
+            style={{
+              display: "inline-block",
+              transition: "transform 400ms cubic-bezier(0.16,1,0.3,1)",
+              transform: phase === "out" ? "translateX(-8px)" : "translateX(0)",
+            }}
+          >
+            {hero.headline}
+          </span>{" "}
+          <AnimatedWord phase={phase} currentIndex={currentIndex} />
         </h1>
 
         {/* Subheading */}
