@@ -27,8 +27,8 @@ export const navigation = {
 export const hero = {
   badge: "Now Live — LegalMind AI · RAG · LangGraph Agents · AgriAI",
   badgeMobile: "Now Live — AI-Powered Products",
-  headline: "AI that transforms.",
-  rotatingWords: ["Precision Farming.", "Legal AI.", "Intelligent Agents.", "Real Impact."],
+  headline: "AI that transforms",
+  rotatingWords: ["Agriculture.", "Legal Access.", "Communities.", "Rural India."],
   subheading:
     "LLM-powered AI platforms for agriculture and legal access. Conversational agents, intelligent retrieval, and data-driven insights — built to scale across India.",
   primaryCta: { label: "Explore Solutions", href: "#solutions" },

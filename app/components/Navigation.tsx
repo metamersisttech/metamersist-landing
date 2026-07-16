@@ -58,13 +58,13 @@ export function Navigation() {
               ))}
             </div>
 
-            {/* Right: Sign in link (desktop) */}
+            {/* Right: CTA (desktop) */}
             <div className="hidden md:flex md:flex-1 md:justify-end">
               <a
-                href={navigation.signIn.href}
-                className="1 text-base font-medium text-foreground/70 transition-colors duration-300 hover:text-foreground"
+                href={navigation.cta.href}
+                className="inline-flex items-center justify-center rounded-full bg-sky px-5 py-2 text-sm font-medium text-white transition-all duration-300 hover:bg-sky-light active:scale-[0.98]"
               >
-                {navigation.signIn.label}
+                {navigation.cta.label}
               </a>
             </div>
             {/* Mobile menu button */}
@@ -143,20 +143,6 @@ export function Navigation() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {navigation.cta.label}
-              </a>
-              <a
-                href={navigation.signIn.href}
-                className={`text-lg text-foreground/70 transition-all duration-500 ${mobileMenuOpen
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-8"
-                  }`}
-                style={{
-                  transitionTimingFunction: "var(--ease-smooth)",
-                  transitionDelay: mobileMenuOpen ? `${(navigation.links.length + 2) * 75}ms` : "0ms",
-                }}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {navigation.signIn.label}
               </a>
             </div>
           </nav>

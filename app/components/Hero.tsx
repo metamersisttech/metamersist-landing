@@ -51,15 +51,11 @@ export function Hero() {
           </a>
         </div>
 
-        {/* Main headline */}
-        <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight leading-[1.05] mb-2">
-          {hero.headline}
-        </h1>
-
-        {/* Animated cycling word */}
-        <div className="text-5xl sm:text-6xl font-semibold tracking-tight leading-[1.05] mb-8 h-[1.2em]">
+        {/* Main headline with inline rotating word */}
+        <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight leading-[1.15] mb-8">
+          {hero.headline}{" "}
           <AnimatedWord />
-        </div>
+        </h1>
 
         {/* Subheading */}
         <p className="text-text-muted text-lg sm:text-xl font-medium leading-relaxed max-w-2xl mx-auto mb-6">
