@@ -72,28 +72,28 @@ export const products = {
       title: "FarmerApp",
       description:
         "Direct livestock marketplace for farmers — no middlemen, transparent pricing, and fair market access. AI-powered features including disease detection and price forecasting on the roadmap.",
-      bgColor: "bg-sky-100",
+      bgImage: "/images/farmerapp-bg-612x612.jpg",
     },
     {
       icon: Users,
       title: "Flyr",
       description:
         "AI-powered social platform that learns your preferences to suggest meetups, events, and connections that matter to you.",
-      bgColor: "bg-purple-100",
+      bgImage: "/images/flayr.jpg",
     },
     {
       icon: Scale,
       title: "LegalMind AI",
       description:
         "RAG-powered legal AI with LangGraph agents, indexing the Indian legal corpus. Draft cases, retrieve precedents, and get citation-backed answers — no lawyer required.",
-      bgColor: "bg-emerald-100",
+      bgImage: "/images/leagalmind-612x612.webp",
     },
     {
       icon: BarChart3,
       title: "AgriInsights",
       description:
         "AI-powered crop advisory analyzing satellite imagery, soil profiles, and weather data to recommend the right crop at the right time. In development.",
-      bgColor: "bg-amber-100",
+      bgImage: "/images/agriinsight-612x612.webp",
     },
   ],
 };

@@ -16,16 +16,17 @@ export function FeatureGrid() {
 
   const bentoCards = products.cards.map((card) => {
     const Icon = card.icon;
+    const hasImage = !!card.bgImage;
     return {
-      icon: <Icon className="w-8 h-8 text-sky-600" />,
+      icon: <Icon className={`w-8 h-8 ${hasImage ? "text-white" : "text-sky-600"}`} />,
       title: card.title,
       description: card.description,
-      bgColor: card.bgColor,
+      bgImage: card.bgImage,
     };
   }) as [
-    { icon: React.ReactNode; title: string; description: string; bgColor: string },
-    { icon: React.ReactNode; title: string; description: string; bgColor: string },
-    { icon: React.ReactNode; title: string; description: string; bgColor: string },
+    { icon: React.ReactNode; title: string; description: string; bgImage?: string },
+    { icon: React.ReactNode; title: string; description: string; bgImage?: string },
+    { icon: React.ReactNode; title: string; description: string; bgImage?: string },
     { icon: React.ReactNode; title: string; description: string; bgColor: string }
   ];
 
