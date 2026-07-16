@@ -34,7 +34,9 @@ function BentoCard({
           : undefined
       }
     >
-      {bgImage && <div className="absolute inset-0 bg-black/10" />}
+      {bgImage && (
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
+      )}
 
       <div
         className={`relative z-10 p-8 h-full flex flex-col ${bgImage ? "text-white" : ""}`}
