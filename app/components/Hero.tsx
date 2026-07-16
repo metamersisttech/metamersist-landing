@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { flushSync } from "react-dom";
 import { hero } from "../content";
 
 type Phase = "visible" | "out" | "in";
@@ -39,14 +40,15 @@ function useHeadlineAnimation() {
       setPhase("out");
 
       setTimeout(() => {
-        setCurrentIndex((prev) => (prev + 1) % hero.rotatingWords.length);
-        setPhase("in");
-
-        // Double rAF forces browser to paint the snap position before transitioning
+        // flushSync forces a synchronous DOM paint of the "in" position
+        // before the enter transition fires — prevents React 18 from
+        // batching the two renders together and causing a snap
+        flushSync(() => {
+          setCurrentIndex((prev) => (prev + 1) % hero.rotatingWords.length);
+          setPhase("in");
+        });
         requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            setPhase("visible");
-          });
+          setPhase("visible");
         });
       }, 400);
     }, 3200);
