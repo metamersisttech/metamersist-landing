@@ -3,27 +3,53 @@
 import { useState, useEffect } from "react";
 import { hero } from "../content";
 
+type Phase = "visible" | "out" | "in";
+
 function AnimatedWord() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [phase, setPhase] = useState<Phase>("visible");
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setIsAnimating(true);
+      // Exit: slide up + blur + fade
+      setPhase("out");
+
       setTimeout(() => {
+        // Swap word and snap to below (no transition)
         setCurrentIndex((prev) => (prev + 1) % hero.rotatingWords.length);
-        setIsAnimating(false);
-      }, 300);
-    }, 3000);
+        setPhase("in");
+
+        // Two rAFs ensure the browser paints the "in" snap before entering
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            setPhase("visible");
+          });
+        });
+      }, 380);
+    }, 3200);
 
     return () => clearInterval(interval);
   }, []);
 
+  const style: React.CSSProperties =
+    phase === "in"
+      ? {
+          display: "inline-block",
+          opacity: 0,
+          transform: "translateY(14px)",
+          filter: "blur(6px)",
+          transition: "none",
+        }
+      : {
+          display: "inline-block",
+          opacity: phase === "visible" ? 1 : 0,
+          transform: phase === "visible" ? "translateY(0px)" : "translateY(-14px)",
+          filter: phase === "visible" ? "blur(0px)" : "blur(6px)",
+          transition: "opacity 380ms cubic-bezier(0.16,1,0.3,1), transform 380ms cubic-bezier(0.16,1,0.3,1), filter 380ms cubic-bezier(0.16,1,0.3,1)",
+        };
+
   return (
-    <span
-      className={`text-sky inline-block transition-all duration-300 ${isAnimating ? "opacity-0 translate-y-2" : "opacity-100 translate-y-0"
-        }`}
-    >
+    <span style={style} className="text-sky">
       {hero.rotatingWords[currentIndex]}
     </span>
   );
