@@ -35,7 +35,7 @@ function BentoCard({
       }
     >
       {bgImage && (
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-black/55" />
       )}
 
       <div
