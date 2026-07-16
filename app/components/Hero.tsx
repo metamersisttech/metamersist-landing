@@ -83,15 +83,7 @@ export function Hero() {
 
         {/* Main headline with inline rotating word */}
         <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight leading-[1.15] mb-8">
-          <span
-            style={{
-              display: "inline-block",
-              transition: "transform 400ms cubic-bezier(0.16,1,0.3,1)",
-              transform: phase === "out" ? "translateX(-8px)" : "translateX(0)",
-            }}
-          >
-            {hero.headline}
-          </span>{" "}
+          {hero.headline}{" "}
           <AnimatedWord phase={phase} currentIndex={currentIndex} />
         </h1>
 
