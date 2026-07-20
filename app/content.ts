@@ -16,12 +16,12 @@ import {
 
 export const navigation = {
   links: [
-    { label: "Solutions", href: "#solutions" },
-    { label: "About Us", href: "#about" },
-    { label: "Contact", href: "#contact" },
+    { label: "Solutions", href: "/#solutions" },
+    { label: "About Us", href: "/#about" },
+    { label: "Contact", href: "/#contact" },
   ],
-  signIn: { label: "Contact", href: "#contact" },
-  cta: { label: "Get Started", href: "#solutions" },
+  signIn: { label: "Contact", href: "/#contact" },
+  cta: { label: "Get Started", href: "/#solutions" },
 };
 
 export const hero = {
@@ -73,20 +73,23 @@ export const products = {
       description:
         "Direct livestock marketplace for farmers — no middlemen, transparent pricing, and fair market access. AI-powered features including disease detection and price forecasting on the roadmap.",
       bgImage: "/images/farmerapp-bg-612x612.jpg",
+      href: "/farmerapp",
     },
     {
       icon: Users,
-      title: "Flyr",
+      title: "Flayr",
       description:
         "AI-powered social platform that learns your preferences to suggest meetups, events, and connections that matter to you.",
       bgImage: "/images/flayr.jpg",
+      href: "/flayr",
     },
     {
       icon: Scale,
       title: "LegalMind AI",
       description:
-        "RAG-powered legal AI with LangGraph agents, indexing the Indian legal corpus. Draft cases, retrieve precedents, and get citation-backed answers — no lawyer required.",
+        "RAG-powered legal AI with LangGraph agents, indexing the Indian legal corpus. Draft cases, retrieve precedents, and get citation-backed answers — built for advocates practising in Indian courts.",
       bgImage: "/images/leagalmind-612x612.webp",
+      href: "/legalmind",
     },
     {
       icon: BarChart3,
@@ -94,6 +97,7 @@ export const products = {
       description:
         "AI-powered crop advisory analyzing satellite imagery, soil profiles, and weather data to recommend the right crop at the right time. In development.",
       bgImage: "/images/agriinsight-612x612.webp",
+      href: "/agriinsights",
     },
   ],
 };
@@ -149,18 +153,25 @@ export const getStarted = {
 export const footer = {
   tagline: "AI that creates impact.",
   linkColumns: [
-    [
-      { label: "FarmerApp Privacy", href: "/farmerapp/privacy-policy" },
-      { label: "LegalMind Privacy", href: "/legalmind/privacy-policy" },
-      { label: "Flayr Privacy", href: "/flayr/privacy-policy" },
-      { label: "About Us", href: "#about" },
-      { label: "Contact", href: "#contact" },
-    ],
-    [
-      { label: "Privacy Policy", href: "#privacy" },
-      { label: "Terms and Conditions", href: "#terms" },
-      { label: "Data Protection", href: "#data-protection" },
-    ],
+    {
+      title: "Products",
+      links: [
+        { label: "FarmerApp", href: "/farmerapp" },
+        { label: "Flayr", href: "/flayr" },
+        { label: "LegalMind AI", href: "/legalmind" },
+        { label: "AgriInsights", href: "/agriinsights" },
+        { label: "About Us", href: "/#about" },
+      ],
+    },
+    {
+      title: "Legal",
+      links: [
+        { label: "FarmerApp Privacy", href: "/farmerapp/privacy-policy" },
+        { label: "Flayr Privacy", href: "/flayr/privacy-policy" },
+        { label: "LegalMind Privacy", href: "/legalmind/privacy-policy" },
+        { label: "Data Deletion", href: "/farmerapp/delete-policy" },
+      ],
+    },
   ],
   contact: {
     phone: "+91 8087080072",

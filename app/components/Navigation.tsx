@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { Logo } from "./Logo";
 import { navigation } from "../content";
 
@@ -48,24 +49,24 @@ export function Navigation() {
             {/* Center: Nav links (desktop) */}
             <div className="hidden md:flex md:flex-1 md:justify-center md:gap-8">
               {navigation.links.map((link) => (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
                   className="text-base text-nowrap font-medium text-foreground/70 transition-colors duration-300 hover:text-foreground"
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
             </div>
 
             {/* Right: CTA (desktop) */}
             <div className="hidden md:flex md:flex-1 md:justify-end">
-              <a
+              <Link
                 href={navigation.cta.href}
                 className="inline-flex items-center justify-center rounded-full bg-sky px-5 py-2 text-sm font-medium text-white transition-all duration-300 hover:bg-sky-light active:scale-[0.98]"
               >
                 {navigation.cta.label}
-              </a>
+              </Link>
             </div>
             {/* Mobile menu button */}
             <button
@@ -112,7 +113,7 @@ export function Navigation() {
         <div className="relative h-full flex flex-col items-center justify-center">
           <nav className="flex flex-col items-center gap-8">
             {navigation.links.map((link, index) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 className={`text-3xl font-semibold text-foreground transition-all duration-500 ${mobileMenuOpen
@@ -126,11 +127,11 @@ export function Navigation() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
 
             <div className="flex flex-col items-center gap-4 mt-4">
-              <a
+              <Link
                 href={navigation.cta.href}
                 className={`px-8 py-4 rounded-full bg-sky text-lg font-medium text-white transition-all duration-500 ${mobileMenuOpen
                   ? "opacity-100 translate-y-0"
@@ -143,7 +144,7 @@ export function Navigation() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {navigation.cta.label}
-              </a>
+              </Link>
             </div>
           </nav>
         </div>

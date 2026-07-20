@@ -6,8 +6,8 @@ export function Logo({ className = "" }: { className?: string }) {
       <Image
         src="/images/logometamersist.svg"
         alt="MetaMersist"
-        width={32}
-        height={32}
+        width={48}
+        height={48}
         className="h-12 w-12"
       />
       <div className="flex flex-col">

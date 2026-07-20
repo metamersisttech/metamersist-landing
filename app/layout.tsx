@@ -14,6 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://metamersist.com"),
   title: "MetaMersist | AI-Powered AgriTech & LegalTech Platform",
   description:
     "MetaMersist builds GPU-accelerated AI platforms — computer vision for agri, fine-tuned LLMs for legal, and deep learning for crop advisory. AI startup from India.",

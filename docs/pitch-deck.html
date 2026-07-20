@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MetaMersist — NVIDIA Inception Pitch Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ===========================================
+   THEME — matches metamersist.com
+   =========================================== */
+:root {
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #6b7280;
+  --sky: #0ea5e9;
+  --sky-light: #38bdf8;
+  --purple: #7c3aed;
+  --purple-light: #ede9fe;
+  --orange: #f97316;
+  --orange-light: #fed7aa;
+  --teal: #14b8a6;
+  --teal-light: #ccfbf1;
+  --pink: #fce7f3;
+  --rose: #fbcfe8;
+  --cyan-badge: #e0f7fa;
+  --green: #15803d;
+  --green-light: #dcfce7;
+  --amber: #b45309;
+  --amber-light: #fef3c7;
+  --card: #f9fafb;
+
+  --title-size: clamp(1.6rem, 4.6vw, 3.6rem);
+  --h2-size: clamp(1.25rem, 3.2vw, 2.4rem);
+  --h3-size: clamp(0.95rem, 2vw, 1.3rem);
+  --body-size: clamp(0.72rem, 1.35vw, 1.05rem);
+  --small-size: clamp(0.62rem, 1vw, 0.85rem);
+
+  --slide-padding: clamp(1rem, 4.5vw, 4.5rem);
+  --content-gap: clamp(0.5rem, 2vw, 1.75rem);
+  --element-gap: clamp(0.3rem, 1vw, 1rem);
+  --radius: clamp(0.75rem, 1.6vw, 1.5rem);
+}
+
+/* ===========================================
+   VIEWPORT FITTING: MANDATORY BASE
+   =========================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; overflow-x: hidden; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+
+body {
+  font-family: "Geist", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.slide {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.slide-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-height: 100%;
+  overflow: hidden;
+  padding: var(--slide-padding);
+  gap: var(--content-gap);
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ===========================================
+   TYPOGRAPHY
+   =========================================== */
+h1 { font-size: var(--title-size); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+h2 { font-size: var(--h2-size); font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; }
+h3 { font-size: var(--h3-size); font-weight: 700; line-height: 1.25; }
+p, li { font-size: var(--body-size); line-height: 1.5; color: var(--muted); }
+.accent-sky { color: var(--sky); }
+.accent-purple { color: var(--purple); }
+.accent-orange { color: var(--orange); }
+.accent-teal { color: var(--teal); }
+
+.eyebrow {
+  font-size: var(--small-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--sky);
+}
+
+.slide-no {
+  position: absolute;
+  top: clamp(0.75rem, 2.5vh, 2rem);
+  right: var(--slide-padding);
+  font-family: "Geist Mono", monospace;
+  font-size: var(--small-size);
+  color: var(--muted);
+}
+
+/* Brand mark in slide corners */
+.brand {
+  position: absolute;
+  top: clamp(0.75rem, 2.5vh, 2rem);
+  left: var(--slide-padding);
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: var(--small-size);
+  font-weight: 600;
+}
+.brand .dot { width: 0.9em; height: 0.9em; border-radius: 999px; background: var(--sky); }
+
+/* ===========================================
+   COMPONENTS — mirror site aesthetic
+   =========================================== */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  border-radius: 999px;
+  padding: 0.35em 0.9em;
+  font-size: var(--small-size);
+  font-weight: 600;
+  width: fit-content;
+}
+.pill .dot { width: 0.55em; height: 0.55em; border-radius: 999px; background: currentColor; }
+.pill-cyan { background: var(--cyan-badge); color: #0891b2; }
+.pill-green { background: var(--green-light); color: var(--green); }
+.pill-amber { background: var(--amber-light); color: var(--amber); }
+.pill-purple { background: var(--purple-light); color: var(--purple); }
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: clamp(0.7rem, 1.8vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  min-width: 0;
+}
+.card.soft-purple { background: var(--purple-light); }
+.card.soft-orange { background: var(--orange-light); }
+.card.soft-teal { background: var(--teal-light); }
+.card.soft-rose { background: var(--pink); }
+.card.soft-sky { background: var(--cyan-badge); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: clamp(0.5rem, 1.4vw, 1.1rem);
+}
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(0.5rem, 1.4vw, 1.1rem); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.5rem, 1.4vw, 1.1rem); }
+
+/* Key stat */
+.stat-value { font-size: clamp(1.3rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; color: var(--fg); }
+.stat-label { font-size: var(--small-size); font-weight: 500; color: var(--muted); }
+
+/* Two-column row: label + detail */
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9em;
+  padding: clamp(0.35rem, 1vh, 0.7rem) 0;
+  border-bottom: 1px solid rgba(10,10,10,0.07);
+}
+.row:last-child { border-bottom: none; }
+.row .k { flex: 0 0 32%; font-size: var(--body-size); font-weight: 600; color: var(--fg); }
+.row .v { flex: 1; font-size: var(--body-size); color: var(--muted); }
+
+/* Numbered step chip */
+.step-no {
+  flex-shrink: 0;
+  width: 1.7em; height: 1.7em;
+  border-radius: 999px;
+  background: var(--sky);
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--body-size);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Placeholder chip — FILL BEFORE EXPORTING */
+.ph {
+  display: inline-block;
+  background: var(--amber-light);
+  color: var(--amber);
+  border: 1px dashed var(--amber);
+  border-radius: 0.4em;
+  padding: 0.05em 0.45em;
+  font-family: "Geist Mono", monospace;
+  font-size: 0.85em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Decorative pastel blobs (site's soft-container feel) */
+.blob {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(70px);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ===========================================
+   NAVIGATION UI
+   =========================================== */
+.progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: var(--sky);
+  width: 0%;
+  z-index: 50;
+  transition: width 0.3s ease;
+}
+
+.nav-dots {
+  position: fixed;
+  right: clamp(0.5rem, 1.5vw, 1.25rem);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  z-index: 50;
+}
+.nav-dots button {
+  width: 0.55rem; height: 0.55rem;
+  border-radius: 999px;
+  border: none;
+  background: rgba(10,10,10,0.15);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+.nav-dots button.active { background: var(--sky); transform: scale(1.35); }
+
+.counter {
+  position: fixed;
+  bottom: clamp(0.6rem, 2vh, 1.5rem);
+  right: var(--slide-padding);
+  font-family: "Geist Mono", monospace;
+  font-size: var(--small-size);
+  color: var(--muted);
+  z-index: 50;
+}
+
+.keyboard-hint {
+  position: fixed;
+  bottom: clamp(0.6rem, 2vh, 1.5rem);
+  left: var(--slide-padding);
+  font-size: var(--small-size);
+  color: var(--muted);
+  z-index: 50;
+  opacity: 0.7;
+}
+
+/* ===========================================
+   REVEAL ANIMATIONS
+   =========================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.32, 0.72, 0, 1), transform 0.7s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.slide.in-view .reveal { opacity: 1; transform: translateY(0); }
+.slide.in-view .reveal:nth-child(2), .slide.in-view .d1 { transition-delay: 0.08s; }
+.slide.in-view .reveal:nth-child(3), .slide.in-view .d2 { transition-delay: 0.16s; }
+.slide.in-view .reveal:nth-child(4), .slide.in-view .d3 { transition-delay: 0.24s; }
+.slide.in-view .reveal:nth-child(5), .slide.in-view .d4 { transition-delay: 0.32s; }
+.slide.in-view .reveal:nth-child(6), .slide.in-view .d5 { transition-delay: 0.4s; }
+
+/* ===========================================
+   RESPONSIVE / SHORT VIEWPORTS
+   =========================================== */
+@media (max-height: 700px) {
+  :root {
+    --slide-padding: clamp(0.75rem, 3vw, 2rem);
+    --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+    --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+    --h2-size: clamp(1rem, 3vw, 1.75rem);
+  }
+}
+@media (max-height: 600px) {
+  :root {
+    --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+    --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+    --title-size: clamp(1.1rem, 4vw, 2rem);
+    --body-size: clamp(0.68rem, 1.2vw, 0.95rem);
+  }
+  .nav-dots, .keyboard-hint, .decorative { display: none; }
+}
+@media (max-height: 500px) {
+  :root {
+    --slide-padding: clamp(0.4rem, 2vw, 1rem);
+    --title-size: clamp(1rem, 3.5vw, 1.5rem);
+    --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+    --body-size: clamp(0.62rem, 1vw, 0.85rem);
+  }
+}
+@media (max-width: 760px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .row { flex-direction: column; gap: 0.1em; }
+  .row .k { flex-basis: auto; }
+  .hide-mobile { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.2s !important;
+  }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ===========================================
+   PRINT — export to PDF (landscape, 1 slide/page)
+   =========================================== */
+@media print {
+  @page { size: 13.33in 7.5in; margin: 0; }
+  html { scroll-snap-type: none; }
+  .slide { width: 100%; height: 100vh; page-break-after: always; break-after: page; }
+  .progress, .nav-dots, .counter, .keyboard-hint { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .blob { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<nav class="nav-dots" id="dots" aria-label="Slide navigation"></nav>
+<div class="counter" id="counter">1 / 9</div>
+<div class="keyboard-hint hide-mobile">← → to navigate · P to print</div>
+
+<main id="deck">
+
+  <!-- ============ SLIDE 1 · COVER ============ -->
+  <section class="slide" aria-label="Cover">
+    <div class="blob" style="width:45vw;height:45vw;background:var(--rose);top:-15vw;right:-12vw;"></div>
+    <div class="blob" style="width:35vw;height:35vw;background:var(--cyan-badge);bottom:-10vw;left:-8vw;"></div>
+    <div class="slide-content" style="align-items:center;text-align:center;">
+      <span class="pill pill-cyan reveal"><span class="dot"></span>NVIDIA Inception Program Application · 2026</span>
+      <h1 class="reveal" style="max-width:18ch;">AI that transforms <span class="accent-sky">Rural India.</span></h1>
+      <p class="reveal" style="max-width:52ch;">MetaMersist builds GPU-accelerated AI platforms that give farmers, rural communities, and underserved citizens access to intelligent tools previously available only to large enterprises.</p>
+      <div class="reveal" style="display:flex;gap:1.5em;align-items:center;justify-content:center;flex-wrap:wrap;">
+        <span style="font-weight:700;font-size:var(--body-size);">MetaMersist Technologies Pvt. Ltd.</span>
+        <span style="color:var(--muted);font-size:var(--small-size);">support@metamersist.com · metamersist.com</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 2 · MISSION & PROBLEM ============ -->
+  <section class="slide" aria-label="Mission and problem">
+    <div class="brand"><span class="dot"></span>MetaMersist</div>
+    <div class="slide-no">02</div>
+    <div class="slide-content">
+      <div class="reveal">
+        <p class="eyebrow">Mission &amp; Problem</p>
+        <h2>The intelligence gap is real — <span class="accent-sky">and it's rural.</span></h2>
+      </div>
+      <div class="grid-3 reveal">
+        <div class="card soft-orange">
+          <h3>Agriculture</h3>
+          <p>140M+ smallholder farmers in India make critical decisions — livestock health, crop choice, pricing — with no data, no AI, and no market access.</p>
+        </div>
+        <div class="card soft-purple">
+          <h3>Legal</h3>
+          <p>1.4B Indians have near-zero access to affordable legal guidance; even basic case drafting requires expensive lawyers.</p>
+        </div>
+        <div class="card soft-sky">
+          <h3>Root cause</h3>
+          <p>AI tools exist — but they're built for English-speaking, enterprise-scale users. Not rural India.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow" style="margin-bottom:0.4em;">Why now</p>
+        <div style="display:flex;gap:0.5em;flex-wrap:wrap;">
+          <span class="pill pill-green">Rural smartphone penetration: 54% (2025)</span>
+          <span class="pill pill-green">Vernacular AI (Hindi, Marathi) finally viable</span>
+          <span class="pill pill-green">GPU inference cost down 10× in 3 years</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 3 · SOLUTION & PRODUCTS ============ -->
+  <section class="slide" aria-label="Solution and products">
+    <div class="brand"><span class="dot"></span>MetaMersist</div>
+    <div class="slide-no">03</div>
+    <div class="slide-content">
+      <div class="reveal">
+        <p class="eyebrow">Solution</p>
+        <h2>Two products live. <span class="accent-sky">One on the runway.</span></h2>
+      </div>
+      <div class="grid-3 reveal">
+        <div class="card soft-purple">
+          <span class="pill pill-green"><span class="dot"></span>Live</span>
+          <h3>LegalMind AI</h3>
+          <p>RAG-based legal drafting platform powered by LangGraph agents over the Indian legal corpus. Advocates draft cases, retrieve precedents, and prepare arguments in minutes — grounded and citation-backed.</p>
+        </div>
+        <div class="card soft-orange">
+          <span class="pill pill-green"><span class="dot"></span>Live · 2,400+ users</span>
+          <h3>FarmerApp</h3>
+          <p>Direct livestock marketplace for farmers across Maharashtra. No middlemen, transparent pricing, fair market access. AI disease detection and price forecasting in development.</p>
+        </div>
+        <div class="card soft-teal">
+          <span class="pill pill-amber"><span class="dot"></span>In development</span>
+          <h3>AgriInsights</h3>
+          <p>LLM-powered crop advisory and weather intelligence. Which crop, when, and why — in the farmer's language. Targeting launch within 12 months.</p>
+        </div>
+      </div>
+      <div class="card reveal" style="border-left: 4px solid var(--sky);">
+        <p style="color:var(--fg);font-weight:500;">We're applying to Inception to use <strong>NIM microservices</strong> for production-scale LLM inference and <strong>DGX Cloud credits</strong> to fine-tune domain-specific legal and agri models.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 4 · AI & TECHNOLOGY ============ -->
+  <section class="slide" aria-label="AI and technology">
+    <div class="brand"><span class="dot"></span>MetaMersist</div>
+    <div class="slide-no">04</div>
+    <div class="slide-content">
+      <div class="reveal">
+        <p class="eyebrow">AI &amp; Technology</p>
+        <h2>RAG + agents today. <span class="accent-purple">Fine-tuning and GPU scale next.</span></h2>
+      </div>
+      <div class="grid-2 reveal">
+        <div class="card">
+          <h3 style="color:var(--purple);">Current stack — LegalMind (live)</h3>
+          <div class="row"><span class="k">Retrieval</span><span class="v">RAG pipeline over Indian statutes + case law</span></div>
+          <div class="row"><span class="k">Orchestration</span><span class="v">LangGraph agents: rewrite → retrieve → synthesize → cite</span></div>
+          <div class="row"><span class="k">LLM</span><span class="v">Anthropic Claude API (hosted, current)</span></div>
+          <div class="row"><span class="k">Data</span><span class="v">Indian legal corpus — HC + SC judgements, statutes</span></div>
+        </div>
+        <div class="card soft-sky">
+          <h3 style="color:#0891b2;">What Inception enables</h3>
+          <div class="row"><span class="k">NIM</span><span class="v">Self-hosted LLM — lower latency &amp; cost, data on-premise</span></div>
+          <div class="row"><span class="k">DGX Cloud</span><span class="v">Fine-tune a legal-domain LLM on the Indian corpus</span></div>
+          <div class="row"><span class="k">AgriLLM</span><span class="v">Same RAG + agent pattern applied to crop advisory</span></div>
+          <div class="row"><span class="k">Vision</span><span class="v">GPU training for FarmerApp disease detection</span></div>
+        </div>
+      </div>
+      <div class="reveal" style="display:flex;gap:0.5em;flex-wrap:wrap;">
+        <span class="pill pill-green">LangGraph — live</span>
+        <span class="pill pill-amber">Hugging Face — planned</span>
+        <span class="pill pill-amber">NVIDIA NIM — planned</span>
+        <span class="pill pill-amber">TensorRT — planned</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 5 · MARKET ============ -->
+  <section class="slide" aria-label="Market opportunity">
+    <div class="brand"><span class="dot"></span>MetaMersist</div>
+    <div class="slide-no">05</div>
+    <div class="slide-content">
+      <div class="reveal">
+        <p class="eyebrow">Market Opportunity</p>
+        <h2>A $40B+ market <span class="accent-teal">big tech has ignored.</span></h2>
+      </div>
+      <div class="grid-3 reveal">
+        <div class="card">
+          <span class="stat-value">$24B</span>
+          <span class="stat-label">AgriTech India by 2027 <span class="ph">cite source</span></span>
+        </div>
+        <div class="card">
+          <span class="stat-value">$1.3B</span>
+          <span class="stat-label">LegalTech India by 2027 <span class="ph">cite source</span></span>
+        </div>
+        <div class="card">
+          <span class="stat-value">$15B+</span>
+          <span class="stat-label">Rural AI / Mobile <span class="ph">cite source</span></span>
+        </div>
+      </div>
+      <div class="grid-2 reveal">
+        <div class="card soft-teal">
+          <h3>Target users</h3>
+          <p><strong style="color:var(--fg);">Primary:</strong> smallholder farmers — 140M in India, 12M in Maharashtra alone. <strong style="color:var(--fg);">Secondary:</strong> citizens needing affordable legal guidance. <strong style="color:var(--fg);">Tertiary:</strong> agri-businesses, cooperatives, FPOs.</p>
+        </div>
+        <div class="card">
+          <h3>Why we win here</h3>
+          <p>Vernacular, low-bandwidth, mobile-first UX is a moat global players don't build. Government mandates (PM-KISAN, Digital India) drive adoption. <strong style="color:var(--fg);">Beachhead:</strong> Maharashtra → Karnataka, UP, Gujarat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 6 · TRACTION ============ -->
+  <section class="slide" aria-label="Traction and milestones">
+    <div class="brand"><span class="dot"></span>MetaMersist</div>
+    <div class="slide-no">06</div>
+    <div class="slide-content">
+      <div class="reveal">
+        <p class="eyebrow">Traction &amp; Milestones</p>
+        <h2>Real users. Real fields. <span class="accent-orange">Real results.</span></h2>
+      </div>
+      <div class="grid-3 reveal">
+        <div class="card soft-orange">
+          <span class="stat-value">2,400+</span>
+          <span class="stat-label">FarmerApp active users (Maharashtra)</span>
+        </div>
+        <div class="card soft-purple">
+          <span class="stat-value">2</span>
+          <span class="stat-label">AI products live — LegalMind AI, FarmerApp</span>
+        </div>
+        <div class="card soft-teal">
+          <span class="stat-value">2</span>
+          <span class="stat-label">In development — AgriInsights, FarmerApp AI features</span>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3 style="margin-bottom:0.3em;">Milestone timeline</h3>
+        <div class="row"><span class="k"><span class="ph">date</span></span><span class="v">Company incorporated · FarmerApp MVP launched in Maharashtra</span></div>
+        <div class="row"><span class="k"><span class="ph">date</span></span><span class="v">2,400+ active farmers · LegalMind AI launched (RAG + LangGraph)</span></div>
+        <div class="row"><span class="k">2026 Q3</span><span class="v">NVIDIA Inception application</span></div>
+        <div class="row"><span class="k">2026 Q4</span><span class="v">LegalMind on NIM microservices (with Inception credits)</span></div>
+        <div class="row"><span class="k">2027</span><span class="v">AgriInsights launch · FarmerApp AI features · 100,000 users across 3 states</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 7 · TEAM ============ -->
+  <section class="slide" aria-label="Team">
+    <div class="brand"><span class="dot"></span>MetaMersist</div>
+    <div class="slide-no">07</div>
+    <div class="slide-content">
+      <div class="reveal">
+        <p class="eyebrow">Team</p>
+        <h2>A founder and a builder — <span class="accent-sky">one mission.</span></h2>
+      </div>
+      <div class="grid-2 reveal">
+        <div class="card soft-sky">
+          <h3>Machindra <span class="ph">full name</span></h3>
+          <p style="font-weight:600;color:#0891b2;">Co-Founder &amp; CEO</p>
+          <p>Business strategy, partnerships, and go-to-market. <span class="ph">background — enterprise / fintech / agri</span></p>
+          <p style="font-size:var(--small-size);">LinkedIn: <span class="ph">URL</span></p>
+        </div>
+        <div class="card soft-purple">
+          <h3>Pranav <span class="ph">full name</span></h3>
+          <p style="font-weight:600;color:var(--purple);">Co-Founder &amp; Lead Developer</p>
+          <p>Full-stack developer and AI/ML engineer. Builds and maintains all AI models and platform infrastructure — training, inference pipelines, and product.</p>
+          <p style="font-size:var(--small-size);">LinkedIn: <span class="ph">URL</span></p>
+        </div>
+      </div>
+      <div class="reveal" style="display:flex;gap:0.5em;flex-wrap:wrap;">
+        <span class="pill pill-cyan">15+ years combined — enterprise, fintech, agritech</span>
+        <span class="pill pill-cyan">Deep learning development &amp; deployment</span>
+        <span class="pill pill-cyan">Rural India product design &amp; distribution</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 8 · BUSINESS MODEL ============ -->
+  <section class="slide" aria-label="Business model">
+    <div class="brand"><span class="dot"></span>MetaMersist</div>
+    <div class="slide-no">08</div>
+    <div class="slide-content">
+      <div class="reveal">
+        <p class="eyebrow">Business Model</p>
+        <h2>SaaS + API licensing, <span class="accent-teal">scaling with the farmer.</span></h2>
+      </div>
+      <div class="card reveal">
+        <div class="row"><span class="k">FarmerApp subscription <span class="pill pill-green" style="margin-left:0.4em;">Live</span></span><span class="v">Freemium for farmers; premium for FPOs and cooperatives</span></div>
+        <div class="row"><span class="k">AgriInsights API <span class="pill pill-amber" style="margin-left:0.4em;">Planned</span></span><span class="v">B2B licensing to agri-businesses and government bodies</span></div>
+        <div class="row"><span class="k">LegalMind API <span class="pill pill-amber" style="margin-left:0.4em;">Planned</span></span><span class="v">B2B licensing to legal aid organizations and NGOs</span></div>
+        <div class="row"><span class="k">White-label AI <span class="pill pill-amber" style="margin-left:0.4em;">Planned</span></span><span class="v">Custom model fine-tuning for enterprise agri/legal clients</span></div>
+      </div>
+      <div class="grid-3 reveal">
+        <div class="card soft-teal">
+          <h3>Near-zero CAC</h3>
+          <p>Organic, word-of-mouth growth in farmer communities.</p>
+        </div>
+        <div class="card soft-teal">
+          <h3>Cheap at scale</h3>
+          <p>Marginal cost of inference is low at GPU scale.</p>
+        </div>
+        <div class="card soft-teal">
+          <h3>Built-in distribution</h3>
+          <p>Government and NGO partnerships create reach without CAC.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 9 · THE ASK ============ -->
+  <section class="slide" aria-label="The ask">
+    <div class="blob" style="width:40vw;height:40vw;background:var(--purple-light);top:-12vw;right:-10vw;"></div>
+    <div class="brand"><span class="dot"></span>MetaMersist</div>
+    <div class="slide-no">09</div>
+    <div class="slide-content">
+      <div class="reveal">
+        <p class="eyebrow">The Ask</p>
+        <h2>We need GPU scale. <span class="accent-sky">Inception is the path.</span></h2>
+      </div>
+      <div class="grid-2 reveal">
+        <div class="card">
+          <h3 style="margin-bottom:0.3em;">What we'll do with it</h3>
+          <div style="display:flex;flex-direction:column;gap:0.55em;">
+            <div style="display:flex;gap:0.7em;align-items:flex-start;"><span class="step-no">1</span><p>Move LegalMind from hosted APIs to a self-hosted open-source LLM via <strong>NIM</strong> — cut per-query cost, keep legal data on-premise.</p></div>
+            <div style="display:flex;gap:0.7em;align-items:flex-start;"><span class="step-no">2</span><p>Fine-tune a legal LLM on Indian statutes and judgements on <strong>DGX H100</strong> infrastructure.</p></div>
+            <div style="display:flex;gap:0.7em;align-items:flex-start;"><span class="step-no">3</span><p>Build <strong>AgriLLM</strong> with the proven RAG + LangGraph pattern.</p></div>
+            <div style="display:flex;gap:0.7em;align-items:flex-start;"><span class="step-no">4</span><p>Start computer-vision disease detection for FarmerApp with <strong>DLI</strong> training.</p></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:clamp(0.5rem,1.4vw,1.1rem);">
+          <div class="card soft-sky">
+            <h3>Why NVIDIA benefits</h3>
+            <p>MetaMersist drives GPU demand from one of the world's largest, most underserved markets. Rural India is an untapped frontier for NVIDIA's AI infrastructure — we're the distribution layer.</p>
+          </div>
+          <div class="card soft-purple">
+            <h3>Let's build it</h3>
+            <p style="color:var(--fg);font-weight:600;">support@metamersist.com</p>
+            <p style="font-size:var(--small-size);">metamersist.com · Pune, Maharashtra, India</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ===========================================
+   PRESENTATION CONTROLLER
+   keyboard / wheel / touch navigation,
+   progress bar, dots, counter, reveal triggers
+   =========================================== */
+class Deck {
+  constructor() {
+    this.slides = Array.from(document.querySelectorAll('.slide'));
+    this.current = 0;
+    this.dotsEl = document.getElementById('dots');
+    this.progressEl = document.getElementById('progress');
+    this.counterEl = document.getElementById('counter');
+    this.buildDots();
+    this.bindKeys();
+    this.bindTouch();
+    this.observe();
+  }
+
+  buildDots() {
+    this.slides.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      b.addEventListener('click', () => this.go(i));
+      this.dotsEl.appendChild(b);
+    });
+    this.dots = Array.from(this.dotsEl.children);
+  }
+
+  go(i) {
+    const idx = Math.max(0, Math.min(this.slides.length - 1, i));
+    this.slides[idx].scrollIntoView({ behavior: 'smooth' });
+  }
+
+  setCurrent(i) {
+    this.current = i;
+    this.dots.forEach((d, j) => d.classList.toggle('active', j === i));
+    this.counterEl.textContent = (i + 1) + ' / ' + this.slides.length;
+    this.progressEl.style.width = ((i + 1) / this.slides.length * 100) + '%';
+  }
+
+  bindKeys() {
+    window.addEventListener('keydown', (e) => {
+      if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) {
+        e.preventDefault(); this.go(this.current + 1);
+      } else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) {
+        e.preventDefault(); this.go(this.current - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault(); this.go(0);
+      } else if (e.key === 'End') {
+        e.preventDefault(); this.go(this.slides.length - 1);
+      } else if (e.key === 'p' || e.key === 'P') {
+        window.print();
+      }
+    });
+  }
+
+  bindTouch() {
+    let startY = null;
+    window.addEventListener('touchstart', (e) => { startY = e.touches[0].clientY; }, { passive: true });
+    window.addEventListener('touchend', (e) => {
+      if (startY === null) return;
+      const dy = startY - e.changedTouches[0].clientY;
+      if (Math.abs(dy) > 60) this.go(this.current + (dy > 0 ? 1 : -1));
+      startY = null;
+    }, { passive: true });
+  }
+
+  observe() {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          this.setCurrent(this.slides.indexOf(entry.target));
+        }
+      });
+    }, { threshold: 0.55 });
+    this.slides.forEach((s) => io.observe(s));
+  }
+}
+
+new Deck();
+</script>
+</body>
+</html>

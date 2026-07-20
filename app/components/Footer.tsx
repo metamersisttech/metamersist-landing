@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Phone, Mail, ArrowRight } from "lucide-react";
 import { footer } from "../content";
 import { Logo } from "./Logo";
@@ -41,15 +42,15 @@ export function Footer() {
             Join farmers and enterprises already running on MetaMersist&apos;s AI infrastructure.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="#demo"
+            <Link
+              href="/#solutions"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-sky px-6 py-3 text-lg font-medium text-white transition-all duration-300 hover:bg-sky-light active:scale-[0.98]"
             >
               Get Started
               <ArrowRight className="w-4 h-4" />
-            </a>
+            </Link>
             <a
-              href="#contact"
+              href={`mailto:${footer.contact.email}?subject=Demo%20Request%20—%20MetaMersist`}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-sky/10 px-6 py-3 text-lg font-semibold text-sky transition-all duration-300 hover:bg-sky/20"
             >
               Book a Demo
@@ -92,20 +93,20 @@ export function Footer() {
             </div>
 
             {/* Links columns */}
-            {footer.linkColumns.map((column, columnIndex) => (
-              <div key={columnIndex}>
+            {footer.linkColumns.map((column) => (
+              <div key={column.title}>
                 <h4 className="text-foreground font-medium mb-4 text-sm uppercase tracking-wider">
-                  {columnIndex === 0 ? "Company" : "Legal"}
+                  {column.title}
                 </h4>
                 <ul className="space-y-3">
-                  {column.map((link) => (
+                  {column.links.map((link) => (
                     <li key={link.label}>
-                      <a
+                      <Link
                         href={link.href}
                         className="text-text-muted hover:text-sky transition-colors duration-200 text-sm"
                       >
                         {link.label}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

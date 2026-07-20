@@ -22,12 +22,13 @@ export function FeatureGrid() {
       title: card.title,
       description: card.description,
       bgImage: card.bgImage,
+      href: card.href,
     };
   }) as [
-    { icon: React.ReactNode; title: string; description: string; bgImage?: string },
-    { icon: React.ReactNode; title: string; description: string; bgImage?: string },
-    { icon: React.ReactNode; title: string; description: string; bgImage?: string },
-    { icon: React.ReactNode; title: string; description: string; bgColor: string }
+    { icon: React.ReactNode; title: string; description: string; bgImage?: string; href?: string },
+    { icon: React.ReactNode; title: string; description: string; bgImage?: string; href?: string },
+    { icon: React.ReactNode; title: string; description: string; bgImage?: string; href?: string },
+    { icon: React.ReactNode; title: string; description: string; bgImage?: string; href?: string }
   ];
 
   return (

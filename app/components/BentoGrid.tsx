@@ -1,4 +1,6 @@
 import { ReactNode } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 interface BentoCardProps {
   icon?: ReactNode;
@@ -6,6 +8,7 @@ interface BentoCardProps {
   description?: string;
   bgColor?: string;
   bgImage?: string;
+  href?: string;
   children?: ReactNode;
 }
 
@@ -19,23 +22,13 @@ function BentoCard({
   description,
   bgColor = "bg-blue-100",
   bgImage,
+  href,
   children,
 }: BentoCardProps) {
-  return (
-    <div
-      className={`rounded-3xl overflow-hidden relative h-full ${bgImage ? "" : bgColor}`}
-      style={
-        bgImage
-          ? {
-            backgroundImage: `url(${bgImage})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }
-          : undefined
-      }
-    >
+  const inner = (
+    <>
       {bgImage && (
-        <div className="absolute inset-0 bg-black/55" />
+        <div className="absolute inset-0 bg-black/55 transition-colors duration-500 group-hover:bg-black/65" />
       )}
 
       <div
@@ -45,7 +38,41 @@ function BentoCard({
         <h3 className="text-2xl font-bold mb-2">{title}</h3>
         {description && <p className="text-lg opacity-80">{description}</p>}
         {children && <div className="mt-auto">{children}</div>}
+        {href && (
+          <span className="mt-auto pt-6 inline-flex items-center gap-2 text-base font-medium opacity-90 transition-all duration-300 group-hover:gap-3">
+            Learn more
+            <ArrowRight className="w-4 h-4" />
+          </span>
+        )}
       </div>
+    </>
+  );
+
+  const baseClasses = `rounded-3xl overflow-hidden relative h-full ${bgImage ? "" : bgColor}`;
+  const bgStyle = bgImage
+    ? {
+        backgroundImage: `url(${bgImage})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }
+    : undefined;
+
+  if (href) {
+    return (
+      <Link
+        href={href}
+        className={`group block ${baseClasses} transition-transform duration-500 hover:scale-[1.01]`}
+        style={bgStyle}
+        aria-label={`Learn more about ${title}`}
+      >
+        {inner}
+      </Link>
+    );
+  }
+
+  return (
+    <div className={baseClasses} style={bgStyle}>
+      {inner}
     </div>
   );
 }
