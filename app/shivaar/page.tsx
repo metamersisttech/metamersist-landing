@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ProjectPage } from "../components/ProjectPage";
 import { getProject } from "../projects";
 
-const project = getProject("farmerapp");
+const project = getProject("shivaar");
 
 export const metadata: Metadata = {
   title: project.metaTitle,
@@ -15,6 +15,6 @@ export const metadata: Metadata = {
   },
 };
 
-export default function FarmerAppPage() {
+export default function ShivaarPage() {
   return <ProjectPage project={project} />;
 }

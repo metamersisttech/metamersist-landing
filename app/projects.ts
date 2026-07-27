@@ -69,19 +69,19 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: "farmerapp",
-    name: "FarmerApp",
+    slug: "shivaar",
+    name: "Shivaar",
     status: "live",
     statusLabel: "Live — 2,400+ farmers",
     accent: "orange",
     headline: { before: "A fair marketplace for", accent: "every farmer." },
     tagline:
-      "FarmerApp connects livestock buyers and sellers directly — no middlemen, transparent pricing, and fair market access for farmers across Maharashtra.",
-    image: "/images/farmerapp-bg-612x612.jpg",
+      "Shivaar connects livestock buyers and sellers directly — no middlemen, transparent pricing, and fair market access for farmers across Maharashtra.",
+    image: "/images/shivaar-bg-612x612.jpg",
     imageAlt: "Farmer with livestock in a field",
-    metaTitle: "FarmerApp | Direct Livestock Marketplace — MetaMersist",
+    metaTitle: "Shivaar | Direct Livestock Marketplace — MetaMersist",
     metaDescription:
-      "FarmerApp is a direct livestock marketplace for farmers in Maharashtra — no middlemen, transparent pricing, and AI-powered features on the roadmap.",
+      "Shivaar is a direct livestock marketplace for farmers in Maharashtra — no middlemen, transparent pricing, and AI-powered features on the roadmap.",
     stats: [
       { label: "Active farmers", value: "2,400+" },
       { label: "Middlemen", value: "0" },
@@ -159,7 +159,7 @@ export const projects: Project[] = [
     ],
     cta: {
       heading: "Bringing AI to 140M+ smallholder farmers.",
-      sub: "Partner with us or learn more about FarmerApp's AI roadmap.",
+      sub: "Partner with us or learn more about Shivaar's AI roadmap.",
     },
   },
   {

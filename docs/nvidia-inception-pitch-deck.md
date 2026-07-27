@@ -36,7 +36,7 @@ MetaMersist builds GPU-accelerated AI platforms that give farmers, rural communi
 ### LegalMind AI *(Live)*
 RAG-based legal assistant powered by LangGraph agents, indexing the Indian legal corpus. Citizens can draft cases, retrieve precedents, and prepare legal arguments — without paying a lawyer. Accessible in plain language, designed for rural India.
 
-### FarmerApp *(Live — 2,400+ users)*
+### Shivaar *(Live — 2,400+ users)*
 Direct livestock marketplace for farmers across Maharashtra. No middlemen, transparent pricing, fair market access. AI features — disease detection, price forecasting — actively in development for the next release.
 
 ### AgriInsights *(In Development)*
@@ -68,7 +68,7 @@ LLM-powered crop advisory and weather intelligence platform. Tells farmers which
 | Replace hosted LLM with self-hosted model | NIM microservices (free to Inception members) — lower latency, lower cost, data privacy |
 | Fine-tune a legal-domain LLM on Indian corpus | DGX Cloud H100 credits — domain adaptation for higher precision |
 | Build AgriLLM (crop advisory) | Same RAG + agent pattern applied to agri domain |
-| Computer vision for FarmerApp (disease detection) | GPU training infrastructure via Inception |
+| Computer vision for Shivaar (disease detection) | GPU training infrastructure via Inception |
 
 **Frameworks in use / planned:**
 - LangGraph (live), Hugging Face (planned), NVIDIA NIM (planned), TensorRT (planned)
@@ -111,9 +111,9 @@ LLM-powered crop advisory and weather intelligence platform. Tells farmers which
 
 | Metric | Value |
 |--------|-------|
-| FarmerApp active users | 2,400+ (Maharashtra) |
+| Shivaar active users | 2,400+ (Maharashtra) |
 | Live AI products | 1 (LegalMind AI) |
-| Products in development | 2 (AgriInsights, FarmerApp AI features) |
+| Products in development | 2 (AgriInsights, Shivaar AI features) |
 | LegalMind — queries handled | [PLACEHOLDER — add real number if available] |
 | LegalMind — user satisfaction | [PLACEHOLDER — add if measured] |
 
@@ -122,13 +122,13 @@ LLM-powered crop advisory and weather intelligence platform. Tells farmers which
 | Date | Milestone |
 |------|-----------|
 | [PLACEHOLDER — founding date] | MetaMersist Technologies Pvt. Ltd. incorporated |
-| [PLACEHOLDER] | FarmerApp MVP launched in Maharashtra |
+| [PLACEHOLDER] | Shivaar MVP launched in Maharashtra |
 | [PLACEHOLDER] | 1,000 active farmers milestone |
-| [PLACEHOLDER] | 2,400+ active users on FarmerApp |
+| [PLACEHOLDER] | 2,400+ active users on Shivaar |
 | [PLACEHOLDER] | LegalMind AI launched (RAG + LangGraph) |
 | 2026 Q3 | NVIDIA Inception application |
 | 2026 Q4 | LegalMind on NIM microservices (with Inception credits) |
-| 2027 | AgriInsights launch + FarmerApp AI features |
+| 2027 | AgriInsights launch + Shivaar AI features |
 | 2027 | Target 100,000 users across 3 states |
 
 ---
@@ -169,13 +169,13 @@ LLM-powered crop advisory and weather intelligence platform. Tells farmers which
 
 | Stream | Description | Stage |
 |--------|-------------|-------|
-| FarmerApp subscription | Freemium for farmers; premium for FPOs and cooperatives | Live |
+| Shivaar subscription | Freemium for farmers; premium for FPOs and cooperatives | Live |
 | AgriInsights API | B2B licensing to agri-businesses and government bodies | Planned |
 | LegalMind API | B2B licensing to legal aid organizations, NGOs | Planned |
 | White-label AI | Custom model fine-tuning for enterprise agri/legal clients | Planned |
 
 **Unit Economics (indicative):**
-- Target ARPU (FarmerApp premium): [PLACEHOLDER]
+- Target ARPU (Shivaar premium): [PLACEHOLDER]
 - Target enterprise contract size (API): [PLACEHOLDER]
 - CAC currently near-zero (organic, word-of-mouth in farmer communities)
 
@@ -206,7 +206,7 @@ LLM-powered crop advisory and weather intelligence platform. Tells farmers which
 1. Replace Anthropic Claude API with a self-hosted open-source LLM (e.g. Llama 3 / Mistral) via NIM → eliminate per-query cost, keep sensitive legal data on-premise, reduce latency
 2. Fine-tune a legal LLM on Indian statutes and judgements using DGX H100 infrastructure
 3. Build AgriLLM (crop + weather advisory) using the same RAG + LangGraph pattern as LegalMind
-4. Begin computer vision research for FarmerApp disease detection using DLI training resources
+4. Begin computer vision research for Shivaar disease detection using DLI training resources
 
 **Why NVIDIA benefits:**
 MetaMersist drives GPU demand from one of the world's largest and most underserved markets. Rural India is an untapped frontier for NVIDIA's AI infrastructure — we're the distribution layer.
@@ -220,7 +220,7 @@ MetaMersist drives GPU demand from one of the world's largest and most underserv
 - [ ] Add MetaMersist brand colors (sky blue `#0ea5e9`, purple `#7c3aed`)
 - [ ] Keep slides to 1 visual + 1 key message — no dense text blocks
 - [ ] Add a real screenshot of LegalMind UI on Slide 2 — strongest credibility signal
-- [ ] Add a real screenshot of FarmerApp on Slide 2 or Slide 5 if available
+- [ ] Add a real screenshot of Shivaar on Slide 2 or Slide 5 if available
 - [ ] Verify market size figures with a cited source (Slide 4)
 - [ ] Slide 6: Add photos of Machindra and Pranav if comfortable
 - [ ] Use the company email `support@metamersist.com` — not personal Gmail — on the cover or Slide 6

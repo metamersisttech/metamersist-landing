@@ -207,11 +207,11 @@ export function Hero() {
                     </div>
                   </div>
 
-                  {/* FarmerApp */}
+                  {/* Shivaar */}
                   <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-3 mb-2">
-                        <h3 className="font-semibold text-gray-900">FarmerApp</h3>
+                        <h3 className="font-semibold text-gray-900">Shivaar</h3>
                         <span className="px-2 py-0.5 text-xs font-medium bg-green-100 text-green-700 rounded-full">Live</span>
                       </div>
                       <p className="text-sm text-gray-500 mb-2">2,400+ farmers · livestock marketplace · Maharashtra</p>

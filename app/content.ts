@@ -69,11 +69,11 @@ export const products = {
   cards: [
     {
       icon: Tractor,
-      title: "FarmerApp",
+      title: "Shivaar",
       description:
         "Direct livestock marketplace for farmers — no middlemen, transparent pricing, and fair market access. AI-powered features including disease detection and price forecasting on the roadmap.",
-      bgImage: "/images/farmerapp-bg-612x612.jpg",
-      href: "/farmerapp",
+      bgImage: "/images/shivaar-bg-612x612.jpg",
+      href: "/shivaar",
     },
     {
       icon: Users,
@@ -156,7 +156,7 @@ export const footer = {
     {
       title: "Products",
       links: [
-        { label: "FarmerApp", href: "/farmerapp" },
+        { label: "Shivaar", href: "/shivaar" },
         { label: "Flayr", href: "/flayr" },
         { label: "LegalMind AI", href: "/legalmind" },
         { label: "AgriInsights", href: "/agriinsights" },
@@ -166,10 +166,10 @@ export const footer = {
     {
       title: "Legal",
       links: [
-        { label: "FarmerApp Privacy", href: "/farmerapp/privacy-policy" },
+        { label: "Shivaar Privacy", href: "/shivaar/privacy-policy" },
         { label: "Flayr Privacy", href: "/flayr/privacy-policy" },
         { label: "LegalMind Privacy", href: "/legalmind/privacy-policy" },
-        { label: "Data Deletion", href: "/farmerapp/delete-policy" },
+        { label: "Data Deletion", href: "/shivaar/delete-policy" },
       ],
     },
   ],

@@ -10,7 +10,7 @@ The `BentoGrid` component accepts a `bgImage` prop on each card. Currently all 4
 
 To use: pass `bgImage="/images/your-photo.jpg"` instead of `bgColor` in `content.ts`.
 
-### Card 1 — FarmerApp (`bg-sky-100` currently)
+### Card 1 — Shivaar (`bg-sky-100` currently)
 **Goal:** Show real farmers + technology coexisting  
 **Search terms:**
 - Unsplash: `"Indian farmer smartphone"`, `"livestock market India"`, `"cattle trader mobile"`
@@ -85,7 +85,7 @@ The site currently has no `og:image` set in `layout.tsx`. NVIDIA partner manager
 **Create a 1200×630px image with:**
 - MetaMersist logo (top left)
 - Headline: "AI-Powered AgriTech & LegalTech"
-- Subtext: "LegalMind AI · FarmerApp · AgriInsights"
+- Subtext: "LegalMind AI · Shivaar · AgriInsights"
 - Brand colors: sky blue `#0ea5e9` background, white text
 - Save to `/public/images/og-image.png`
 - Add to `layout.tsx` metadata:
@@ -100,7 +100,7 @@ The site currently has no `og:image` set in `layout.tsx`. NVIDIA partner manager
 
 ## Recommended Image Sourcing Order
 
-1. **Real product screenshots** (LegalMind UI, FarmerApp UI) — most credible, use first
+1. **Real product screenshots** (LegalMind UI, Shivaar UI) — most credible, use first
 2. **Real team photos** (Machindra + Pranav) — for GetStarted section
 3. **Real location photos** (Maharashtra farms, market photos you've taken) — authenticity wins
 4. **Stock photos** — only if none of the above are available
@@ -108,7 +108,7 @@ The site currently has no `og:image` set in `layout.tsx`. NVIDIA partner manager
 ## File Naming Convention
 
 Place all images in `/public/images/` and use kebab-case:
-- `farmerapp-hero.jpg`
+- `shivaar-hero.jpg`
 - `legalmind-ui.jpg`
 - `agriinsights-field.jpg`
 - `flyr-community.jpg`

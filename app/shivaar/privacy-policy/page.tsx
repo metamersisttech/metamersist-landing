@@ -3,12 +3,12 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "FarmerApp Privacy Policy | MetaMersist",
+  title: "Shivaar Privacy Policy | MetaMersist",
   description:
-    "Privacy Policy for FarmerApp - Learn how we collect, use, and protect your data.",
+    "Privacy Policy for Shivaar - Learn how we collect, use, and protect your data.",
 };
 
-export default function FarmerAppPrivacyPolicy() {
+export default function ShivaarPrivacyPolicy() {
   return (
     <main className="min-h-screen bg-background">
       <div className="mx-auto max-w-3xl px-6 py-12 lg:py-16">
@@ -21,7 +21,7 @@ export default function FarmerAppPrivacyPolicy() {
         </Link>
 
         <h1 className="text-3xl lg:text-4xl font-bold text-foreground mb-2">
-          FarmerApp Privacy Policy
+          Shivaar Privacy Policy
         </h1>
         <p className="text-text-muted mb-8">
           Last updated: {new Date().toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })}
@@ -33,7 +33,7 @@ export default function FarmerAppPrivacyPolicy() {
               1. Introduction
             </h2>
             <p className="text-text-muted leading-relaxed">
-              MetaMersist Technologies Pvt. Ltd. (&quot;MetaMersist,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) operates the FarmerApp mobile application (the &quot;App&quot;). This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our App.
+              MetaMersist Technologies Pvt. Ltd. (&quot;MetaMersist,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) operates the Shivaar mobile application (the &quot;App&quot;). This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our App.
             </p>
             <p className="text-text-muted leading-relaxed mt-4">
               Please read this Privacy Policy carefully. By using the App, you agree to the collection and use of information in accordance with this policy. If you do not agree with the terms of this Privacy Policy, please do not access the App.
@@ -49,7 +49,7 @@ export default function FarmerAppPrivacyPolicy() {
               2.1 Personal Information
             </h3>
             <p className="text-text-muted leading-relaxed mb-4">
-              When you register and use FarmerApp, we may collect the following personal information:
+              When you register and use Shivaar, we may collect the following personal information:
             </p>
             <ul className="list-disc list-inside text-text-muted space-y-2 ml-4">
               <li>Name and contact details (phone number, email address)</li>
@@ -151,7 +151,7 @@ export default function FarmerAppPrivacyPolicy() {
               8. Children&apos;s Privacy
             </h2>
             <p className="text-text-muted leading-relaxed">
-              FarmerApp is not intended for use by children under the age of 13. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us immediately. If we become aware that we have collected personal information from a child under 13 without verification of parental consent, we will take steps to remove that information from our servers.
+              Shivaar is not intended for use by children under the age of 13. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us immediately. If we become aware that we have collected personal information from a child under 13 without verification of parental consent, we will take steps to remove that information from our servers.
             </p>
           </section>
 

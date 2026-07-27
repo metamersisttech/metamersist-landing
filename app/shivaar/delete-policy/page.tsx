@@ -44,7 +44,7 @@ function DeletePolicyContent() {
 
     try {
       const API_URL =
-        process.env.NEXT_PUBLIC_FARMERAPP_API_URL || "http://34.72.231.118";
+        process.env.NEXT_PUBLIC_SHIVAAR_API_URL || "http://34.72.231.118";
 
       const response = await fetch(`${API_URL}/api/auth/delete-account/`, {
         method: "POST",
@@ -98,7 +98,7 @@ function DeletePolicyContent() {
 
         {/* Intro */}
         <p className="text-text-muted leading-relaxed mb-8">
-          FarmerApp allows you to permanently delete your account and associated
+          Shivaar allows you to permanently delete your account and associated
           data. This document explains what happens when you delete your account
           and what data is affected.
         </p>
@@ -116,7 +116,7 @@ function DeletePolicyContent() {
                   Option 1: In-App Deletion
                 </h3>
                 <ol className="list-decimal list-inside text-text-muted space-y-1 ml-2">
-                  <li>Open FarmerApp</li>
+                  <li>Open Shivaar</li>
                   <li>
                     Go to <strong>Profile</strong> → <strong>Settings</strong> →{" "}
                     <strong>Delete Account</strong>
@@ -141,7 +141,7 @@ function DeletePolicyContent() {
                       <AlertTriangle className="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" />
                       <p className="text-yellow-800 text-sm">
                         No user ID found. Please access this page from within
-                        the FarmerApp to delete your account.
+                        the Shivaar app to delete your account.
                       </p>
                     </div>
                   </div>
@@ -412,7 +412,7 @@ function DeletePolicyContent() {
                 </li>
               </ul>
               <p className="text-red-700 mt-3">
-                If you wish to use FarmerApp again after deletion, you will need
+                If you wish to use Shivaar again after deletion, you will need
                 to create a new account.
               </p>
             </div>
@@ -424,7 +424,7 @@ function DeletePolicyContent() {
               Data We Never Store
             </h2>
             <p className="text-text-muted mb-3">
-              FarmerApp does <strong>not</strong> store:
+              Shivaar does <strong>not</strong> store:
             </p>
             <ul className="list-disc list-inside text-text-muted space-y-1 ml-4">
               <li>Payment card details (handled by payment processors)</li>
@@ -439,7 +439,7 @@ function DeletePolicyContent() {
               Children&apos;s Data
             </h2>
             <p className="text-text-muted">
-              FarmerApp is not intended for users under 18 years of age. We do
+              Shivaar is not intended for users under 18 years of age. We do
               not knowingly collect data from children.
             </p>
           </section>
@@ -490,7 +490,7 @@ function DeletePolicyContent() {
             Last Updated: June 2026
           </p>
           <div className="flex items-center justify-center gap-2 text-text-muted">
-            <span>Thank you for being a part of FarmerApp.</span>
+            <span>Thank you for being a part of Shivaar.</span>
             <Heart className="w-4 h-4 text-red-500 fill-red-500" />
             <span>Your trust matters to us.</span>
           </div>
@@ -533,7 +533,7 @@ function LoadingFallback() {
   );
 }
 
-export default function FarmerAppDeletePolicy() {
+export default function ShivaarDeletePolicy() {
   return (
     <Suspense fallback={<LoadingFallback />}>
       <DeletePolicyContent />
