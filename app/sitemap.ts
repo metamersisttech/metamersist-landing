@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/farmerapp/privacy-policy",
     "/farmerapp/delete-policy",
     "/flayr/privacy-policy",
+    "/flayr/safety-standards",
     "/legalmind/privacy-policy",
   ];
 
