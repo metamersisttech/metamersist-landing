@@ -1,154 +1,130 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { navigation } from "../content";
+import { navigation } from "../site";
 
+/**
+ * Site navigation — WEBSITE_BLUEPRINT_V1.md §15.1.
+ *
+ * Three destinations (Products · Technology · About) and one quiet action
+ * (Contact). "Get Started", "Book a Demo" and "Sign In" are retired: each
+ * promised something that does not exist.
+ */
 export function Navigation() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
+  // Lock background scroll while the mobile panel is open.
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Prevent body scroll when mobile menu is open
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previous;
     };
-  }, [mobileMenuOpen]);
+  }, [open]);
+
+  // Escape closes the panel.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <>
-      <header className="relative md:fixed top-0 left-0 right-0 z-50 pt-4">
-        {/* Before scroll: Full-width layout */}
-        <nav
-          className={`
-            mx-auto w-full py-3 max-w-[95%] md:transition-all md:duration-500
-            ${scrolled ? "md:max-w-3xl glass md:rounded-xl md:shadow-lg md:ring-1 md:ring-foreground/5 md:px-3" : ""}
-          `}
-          style={{ transitionTimingFunction: "var(--ease-bounce)" }}
-        >
-          <div className="flex items-center justify-between">
-            {/* Left: Logo with subtitle */}
-            <div className="flex md:flex-1 items-center gap-2">
-              <Logo className="" />
-            </div>
+    <header className="sticky top-0 z-50 border-b border-rule bg-canvas/85 backdrop-blur-md">
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex w-full max-w-wide items-center justify-between gap-6 px-6 py-4 sm:px-8"
+      >
+        <Link href="/" className="shrink-0 rounded-sm" aria-label="MetaMersist — home">
+          <Logo />
+        </Link>
 
-            {/* Center: Nav links (desktop) */}
-            <div className="hidden md:flex md:flex-1 md:justify-center md:gap-8">
-              {navigation.links.map((link) => (
+        {/* Desktop */}
+        <div className="hidden items-center gap-8 md:flex">
+          <ul className="flex items-center gap-8">
+            {navigation.links.map((link) => (
+              <li key={link.href}>
                 <Link
-                  key={link.href}
                   href={link.href}
-                  className="text-base text-nowrap font-medium text-foreground/70 transition-colors duration-300 hover:text-foreground"
+                  className="text-sm font-medium text-ink-secondary transition-colors duration-200 hover:text-ink"
                 >
                   {link.label}
                 </Link>
-              ))}
-            </div>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href={navigation.action.href}
+            className="inline-flex items-center rounded-sm border border-rule-strong px-4 py-2 text-sm font-medium text-ink transition-colors duration-200 hover:border-ink hover:bg-surface"
+          >
+            {navigation.action.label}
+          </Link>
+        </div>
 
-            {/* Right: CTA (desktop) */}
-            <div className="hidden md:flex md:flex-1 md:justify-end">
-              <Link
-                href={navigation.cta.href}
-                className="inline-flex items-center justify-center rounded-full bg-sky px-5 py-2 text-sm font-medium text-white transition-all duration-300 hover:bg-sky-light active:scale-[0.98]"
-              >
-                {navigation.cta.label}
-              </Link>
-            </div>
-            {/* Mobile menu button */}
-            <button
-              type="button"
-              className="md:hidden p-2.5 rounded-full text-foreground/70 hover:bg-foreground/5 transition-colors"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle menu"
-              aria-expanded={mobileMenuOpen}
-            >
-              <div className="relative w-5 h-5">
-                <span
-                  className={`absolute left-0 w-5 h-0.5 bg-current transition-all duration-300 ${mobileMenuOpen ? "top-2.5 rotate-45" : "top-1"
-                    }`}
-                  style={{ transitionTimingFunction: "var(--ease-smooth)" }}
-                />
-                <span
-                  className={`absolute left-0 top-2.5 w-5 h-0.5 bg-current transition-all duration-300 ${mobileMenuOpen ? "opacity-0 scale-x-0" : "opacity-100"
-                    }`}
-                  style={{ transitionTimingFunction: "var(--ease-smooth)" }}
-                />
-                <span
-                  className={`absolute left-0 w-5 h-0.5 bg-current transition-all duration-300 ${mobileMenuOpen ? "top-2.5 -rotate-45" : "top-4"
-                    }`}
-                  style={{ transitionTimingFunction: "var(--ease-smooth)" }}
-                />
-              </div>
-            </button>
-          </div>
-        </nav>
-      </header>
+        {/* Mobile toggle */}
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          aria-label={open ? "Close menu" : "Open menu"}
+          className="-mr-2 rounded-sm p-2 text-ink transition-colors duration-200 hover:bg-surface md:hidden"
+        >
+          <span className="relative block h-4 w-5" aria-hidden="true">
+            <span
+              className={`absolute left-0 h-px w-5 bg-current transition-all duration-300 ${
+                open ? "top-2 rotate-45" : "top-0.5"
+              }`}
+            />
+            <span
+              className={`absolute left-0 top-2 h-px w-5 bg-current transition-opacity duration-200 ${
+                open ? "opacity-0" : "opacity-100"
+              }`}
+            />
+            <span
+              className={`absolute left-0 h-px w-5 bg-current transition-all duration-300 ${
+                open ? "top-2 -rotate-45" : "top-3.5"
+              }`}
+            />
+          </span>
+        </button>
+      </nav>
 
+      {/* Mobile panel */}
       <div
-        className={`fixed inset-0 z-40 md:hidden transition-all duration-500 ${mobileMenuOpen
-          ? "opacity-100 pointer-events-auto"
-          : "opacity-0 pointer-events-none"
-          }`}
-        style={{ transitionTimingFunction: "var(--ease-smooth)" }}
+        id="mobile-navigation"
+        hidden={!open}
+        className="border-t border-rule bg-canvas md:hidden"
       >
-        <div
-          className="absolute inset-0 bg-background/95 backdrop-blur-2xl"
-          onClick={() => setMobileMenuOpen(false)}
-        />
-
-        <div className="relative h-full flex flex-col items-center justify-center">
-          <nav className="flex flex-col items-center gap-8">
-            {navigation.links.map((link, index) => (
+        <ul className="mx-auto flex max-w-wide flex-col px-6 py-2 sm:px-8">
+          {navigation.links.map((link) => (
+            <li key={link.href} className="border-b border-rule last:border-b-0">
               <Link
-                key={link.href}
                 href={link.href}
-                className={`text-3xl font-semibold text-foreground transition-all duration-500 ${mobileMenuOpen
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-8"
-                  }`}
-                style={{
-                  transitionTimingFunction: "var(--ease-smooth)",
-                  transitionDelay: mobileMenuOpen ? `${(index + 1) * 75}ms` : "0ms",
-                }}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={() => setOpen(false)}
+                className="block py-4 text-lg font-medium text-ink"
               >
                 {link.label}
               </Link>
-            ))}
-
-            <div className="flex flex-col items-center gap-4 mt-4">
-              <Link
-                href={navigation.cta.href}
-                className={`px-8 py-4 rounded-full bg-sky text-lg font-medium text-white transition-all duration-500 ${mobileMenuOpen
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-8"
-                  }`}
-                style={{
-                  transitionTimingFunction: "var(--ease-smooth)",
-                  transitionDelay: mobileMenuOpen ? `${(navigation.links.length + 1) * 75}ms` : "0ms",
-                }}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {navigation.cta.label}
-              </Link>
-            </div>
-          </nav>
+            </li>
+          ))}
+        </ul>
+        <div className="mx-auto max-w-wide px-6 pb-6 sm:px-8">
+          <Link
+            href={navigation.action.href}
+            onClick={() => setOpen(false)}
+            className="inline-flex w-full items-center justify-center rounded-sm border border-rule-strong px-4 py-3 text-sm font-medium text-ink"
+          >
+            {navigation.action.label}
+          </Link>
         </div>
       </div>
-    </>
+    </header>
   );
 }

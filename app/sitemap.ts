@@ -5,6 +5,10 @@ const BASE_URL = "https://metamersist.com";
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
+    "/products",
+    "/technology",
+    "/about",
+    "/contact",
     "/shivaar",
     "/flayr",
     "/legalmind",
@@ -12,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/shivaar/privacy-policy",
     "/shivaar/delete-policy",
     "/flayr/privacy-policy",
+    "/flayr/delete-policy",
     "/flayr/safety-standards",
     "/legalmind/privacy-policy",
   ];

@@ -20,11 +20,9 @@ import {
   Satellite,
   Sprout,
   MessagesSquare,
-  Cpu,
   Brain,
 } from "lucide-react";
 
-export type ProjectAccent = "orange" | "pink" | "purple" | "teal";
 export type ProjectStatus = "live" | "development";
 
 export interface ProjectFeature {
@@ -48,7 +46,6 @@ export interface Project {
   name: string;
   status: ProjectStatus;
   statusLabel: string;
-  accent: ProjectAccent;
   headline: { before: string; accent: string };
   tagline: string;
   image: string;
@@ -72,8 +69,7 @@ export const projects: Project[] = [
     slug: "shivaar",
     name: "Shivaar",
     status: "live",
-    statusLabel: "Live — 2,400+ farmers",
-    accent: "orange",
+    statusLabel: "Production — Maharashtra",
     headline: { before: "A fair marketplace for", accent: "every farmer." },
     tagline:
       "Shivaar connects livestock buyers and sellers directly — no middlemen, transparent pricing, and fair market access for farmers across Maharashtra.",
@@ -81,9 +77,8 @@ export const projects: Project[] = [
     imageAlt: "Farmer with livestock in a field",
     metaTitle: "Shivaar | Direct Livestock Marketplace — MetaMersist",
     metaDescription:
-      "Shivaar is a direct livestock marketplace for farmers in Maharashtra — no middlemen, transparent pricing, and AI-powered features on the roadmap.",
+      "Shivaar is a direct livestock marketplace for farmers in Maharashtra — no middlemen and transparent pricing.",
     stats: [
-      { label: "Active farmers", value: "2,400+" },
       { label: "Middlemen", value: "0" },
       { label: "Home state", value: "Maharashtra" },
     ],
@@ -167,7 +162,6 @@ export const projects: Project[] = [
     name: "Flayr",
     status: "live",
     statusLabel: "Live — Pune & Mumbai",
-    accent: "pink",
     headline: { before: "The social app for", accent: "friend groups." },
     tagline:
       "Flayr is a social nightlife and meetup app for friend groups — send signals, discover venues, book tables, split bills, and keep the memories. Live in Pune and Mumbai.",
@@ -259,18 +253,17 @@ export const projects: Project[] = [
   },
   {
     slug: "legalmind",
-    name: "LegalMind AI",
+    name: "LegalNib",
     status: "live",
     statusLabel: "Live — RAG + LangGraph agents",
-    accent: "purple",
     headline: { before: "AI drafting built for", accent: "Indian advocates." },
     tagline:
-      "LegalMind AI is a RAG-powered legal drafting platform with LangGraph agents over the Indian legal corpus. Enter case facts, retrieve precedents, and generate citation-backed drafts in minutes.",
+      "LegalNib is a RAG-powered legal drafting platform with LangGraph agents over the Indian legal corpus. Enter case facts, retrieve precedents, and generate citation-backed drafts in minutes.",
     image: "/images/leagalmind-612x612.webp",
     imageAlt: "Scales of justice representing the Indian legal system",
-    metaTitle: "LegalMind AI | RAG-Powered Legal Drafting — MetaMersist",
+    metaTitle: "LegalNib | RAG-Powered Legal Drafting — MetaMersist",
     metaDescription:
-      "LegalMind AI is a RAG-powered drafting platform with LangGraph agents for advocates practising in Indian courts — precedent retrieval, citation-backed drafts, and voice intake.",
+      "LegalNib is a RAG-powered drafting platform with LangGraph agents for advocates practising in Indian courts — precedent retrieval, citation-backed drafts, and voice intake.",
     stats: [
       { label: "Legal corpus", value: "Indian" },
       { label: "PII redaction", value: "Server-side" },
@@ -363,7 +356,6 @@ export const projects: Project[] = [
     name: "AgriInsights",
     status: "development",
     statusLabel: "In Development",
-    accent: "teal",
     headline: { before: "The right crop, at", accent: "the right time." },
     tagline:
       "AgriInsights is an AI-powered crop advisory in development — analyzing satellite imagery, soil profiles, and weather data to tell farmers what to plant, when, and why. In their language.",
@@ -374,7 +366,6 @@ export const projects: Project[] = [
       "AgriInsights is MetaMersist's AI crop advisory in development — satellite imagery, soil profiles, and weather data combined into vernacular recommendations for farmers.",
     stats: [
       { label: "Status", value: "In development" },
-      { label: "Target launch", value: "Within 12 months" },
       { label: "Architecture", value: "RAG + Agents" },
     ],
     featuresBadge: "What it will do",
@@ -408,13 +399,7 @@ export const projects: Project[] = [
         icon: Brain,
         title: "Proven Architecture",
         description:
-          "Built on the same RAG and LangGraph agent pattern already running in production in LegalMind AI.",
-      },
-      {
-        icon: Cpu,
-        title: "GPU-Scale Inference",
-        description:
-          "Designed for GPU-accelerated inference from day one, so advisory stays fast and affordable at scale.",
+          "Built on the same RAG and LangGraph agent pattern already running in production in LegalNib.",
       },
     ],
     stepsBadge: "How it will work",
@@ -428,7 +413,7 @@ export const projects: Project[] = [
       {
         title: "Agents reason over the data",
         description:
-          "The same agent architecture behind LegalMind weighs crop options against conditions and seasonality.",
+          "The same agent architecture behind LegalNib weighs crop options against conditions and seasonality.",
       },
       {
         title: "Advise in plain language",
@@ -436,10 +421,10 @@ export const projects: Project[] = [
           "The farmer gets a clear recommendation — which crop, when, and why — in their language.",
       },
     ],
-    stack: ["Satellite Data", "Deep Learning", "RAG + LangGraph", "Vernacular LLMs", "GPU Inference"],
+    stack: ["Satellite Data", "RAG + LangGraph", "Vernacular Delivery"],
     cta: {
       heading: "Crop advisory for the next 100M farmers.",
-      sub: "Launching within 12 months. Partner with us to shape it.",
+      sub: "Partner with us to shape it.",
     },
   },
 ];
