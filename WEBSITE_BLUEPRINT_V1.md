@@ -308,7 +308,7 @@ Five substantially different directions. Each is a complete, shippable draft —
 **Risks:**
 - Makes the founder the subject on the very surface where the company must be the subject. Highest exposure to the personal-résumé failure mode.
 - Foregrounds key-person risk to an investor reading it.
-- **Blocked on verification:** the internal deck describes *two* co-founders, so a singular "someone" may be factually wrong. See §19.
+- **Confirmed factually wrong as drafted:** MetaMersist has a founder and a co-founder, so the singular "someone" in this headline would misstate the company. If this direction were chosen, it would need rewriting in the plural — e.g. "Built by two people who spent years inside systems like these" — which weakens the line's rhythm. See §19.
 - Does not answer "what do you do" at all.
 
 ---
@@ -623,20 +623,20 @@ Every section below is finished draft copy. Format per section: **Purpose · Vis
 **Heading:**
 > ## The experience behind the engineering
 
-**Copy (homepage version — 108 words):**
-> MetaMersist is built and led by **[FOUNDER CONFIRMATION REQUIRED — name as it should appear publicly]**, who spent years building and architecting software inside large enterprise environments before starting to build products of his own. That work covered enterprise architecture, product strategy, applied AI and machine learning, financial technology, and data platforms — environments where a wrong answer isn't a bug, it's a liability.
+**Copy (homepage version — 112 words):**
+> MetaMersist is built by two people: **[FOUNDER CONFIRMATION REQUIRED — name]**, founder, and **[FOUNDER CONFIRMATION REQUIRED — name]**, co-founder. Between them, the experience spans years building and architecting software inside large enterprise environments — enterprise architecture, product strategy, applied AI and machine learning, financial technology, and data platforms. Environments where a wrong answer isn't a bug, it's a liability.
 >
 > It shows in how these products are built. Retrieve before you generate. Design the privacy in rather than write it down afterwards. Use technology where it changes the outcome and leave it out where it doesn't.
 >
-> MetaMersist is the move from solving these problems inside someone else's system to building the system.
+> MetaMersist is the move from solving these problems inside someone else's systems to building their own.
 
-**CTA:** *Read more* → `/about#founder`
+**CTA:** *Read more* → `/about#founders`
 
-**Visual recommendation:** Left column: the text. Right column: the founder's name, the word "Founder", and the capability list as plain text — **Enterprise Architecture · Product Strategy · Applied AI & Machine Learning · Financial Technology · Data Platforms · Building for Regulated and High-Trust Environments** — set in monospace at small size. A photograph is optional; if used, an undramatic portrait with no caption implying any affiliation. No logos of any kind. No years-of-experience figure until §19 resolves it.
+**Visual recommendation:** Two columns of equal visual weight, one per person — name, role (**Founder** / **Co-founder**), and a short capability line each, set in monospace at small size beneath. Shared capability list beneath both if it reads better than splitting it: **Enterprise Architecture · Product Strategy · Applied AI & Machine Learning · Financial Technology · Data Platforms · Building for Regulated and High-Trust Environments**. A photograph is optional per person; if used, undramatic portraits, no caption implying any affiliation, no logos of any kind. No years-of-experience figure until §19 resolves it.
 
-**Why it belongs:** Stage 1 named the total absence of any founder as the single largest gap on a site whose credibility is founder-derived. Positioning is deliberate: **after** the products, so shipped work earns the credibility first, and the person explains it rather than carries it. Structural note: this section is designed so that when the company hires, it becomes a team section with no restructuring.
+**Why it belongs:** Stage 1 named the total absence of any founder as the single largest gap on a site whose credibility is founder-derived. Positioning is deliberate: **after** the products, so shipped work earns the credibility first, and the people explain it rather than carry it. Structural note: this section already reads as a small-team section, so it needs no restructuring when the company hires further.
 
-**Verification gate:** the internal deck describes **two** co-founders. Every word of this section is blocked until §19's founder-structure question is resolved. Do not publish "built and led by [one person]" if that is not accurate.
+**Resolved (2026-08-28):** MetaMersist has one founder and one co-founder; both appear on the site, at equal visual weight. **[FOUNDER CONFIRMATION REQUIRED]** on both public names and on the co-founder's specific capability areas if they differ from the founder's.
 
 ---
 
@@ -899,25 +899,25 @@ This narrative is placed on `/products` as the page intro and, in compressed for
 
 ## 9.1 Governing rules
 
-**Never:** name any employer, client or organisation from work history · state a job title held elsewhere · use "ex-" followed by anything · claim awards, degrees, certifications, patents, publications, press or advisory roles · quantify experience with a number the founder has not personally confirmed and will stand behind · put the founder in a headline · mention the founder on any product page.
+**Never:** name any employer, client or organisation from work history · state a job title held elsewhere · use "ex-" followed by anything · claim awards, degrees, certifications, patents, publications, press or advisory roles · quantify experience with a number neither founder has personally confirmed and will stand behind · put either founder in a headline · mention either founder on any product page · imply one founder is "the real one" and the other secondary.
 
-**Always:** translate history into **capability**, never affiliation · describe what the experience *taught*, not where it happened · keep the company as subject and the founder as the reason to believe · prefer demonstrable proof (shipped products, real architecture) over asserted proof (years, titles).
+**Always:** translate history into **capability**, never affiliation · describe what the experience *taught*, not where it happened · keep the company as subject and the two founders as the reason to believe · prefer demonstrable proof (shipped products, real architecture) over asserted proof (years, titles) · give both founders equal visual and textual weight, distinguished by role label (**Founder** / **Co-founder**) only.
 
-**Volume limit:** if founder content exceeds roughly 20% of total site copy, the site has become a résumé. Current allocation: one homepage section, one `/about` block, and Insights bylines. That is the ceiling.
+**Volume limit:** if founder content exceeds roughly 20% of total site copy, the site has become a résumé. Current allocation: one homepage section, one `/about` block, and Insights bylines — for two people, not per person. That is the ceiling.
 
-## 9.2 Form A — Homepage version (108 words)
+## 9.2 Form A — Homepage version (114 words)
 
-> MetaMersist is built and led by **[FOUNDER CONFIRMATION REQUIRED — name as it should appear publicly]**, who spent years building and architecting software inside large enterprise environments before starting to build products of his own. That work covered enterprise architecture, product strategy, applied AI and machine learning, financial technology, and data platforms — environments where a wrong answer isn't a bug, it's a liability.
+> MetaMersist is built by two people: **[FOUNDER CONFIRMATION REQUIRED — name]**, founder, and **[FOUNDER CONFIRMATION REQUIRED — name]**, co-founder. Between them, the experience spans years building and architecting software inside large enterprise environments — enterprise architecture, product strategy, applied AI and machine learning, financial technology, and data platforms. Environments where a wrong answer isn't a bug, it's a liability.
 >
 > It shows in how these products are built. Retrieve before you generate. Design the privacy in rather than write it down afterwards. Use technology where it changes the outcome and leave it out where it doesn't.
 >
-> MetaMersist is the move from solving these problems inside someone else's system to building the system.
+> MetaMersist is the move from solving these problems inside someone else's systems to building their own.
 
-## 9.3 Form B — Full About-page version (341 words)
+## 9.3 Form B — Full About-page version (348 words)
 
-> ### Why I build this way
+> ### Why we build this way
 >
-> Before MetaMersist, **[FOUNDER CONFIRMATION REQUIRED — name]** spent **[FOUNDER CONFIRMATION REQUIRED — number]** years building software inside large enterprise environments. Not startups — the other kind: systems with a long life, many dependencies, real consequences when they are wrong, and a great many people who need to agree before anything changes.
+> Before MetaMersist, **[FOUNDER CONFIRMATION REQUIRED — founder name]** and **[FOUNDER CONFIRMATION REQUIRED — co-founder name]** spent **[FOUNDER CONFIRMATION REQUIRED — number(s)]** years building software inside large enterprise environments. Not startups — the other kind: systems with a long life, many dependencies, real consequences when they are wrong, and a great many people who need to agree before anything changes.
 >
 > That work spanned enterprise architecture, product strategy, applied AI and machine learning, financial technology, data platforms, and risk and governance. What it teaches is less about technology than about systems. Three things in particular.
 >
@@ -927,15 +927,17 @@ This narrative is placed on `/products` as the page intro and, in compressed for
 >
 > **Constraints designed in are cheap; constraints added later are not.** Privacy, auditability and data minimisation are architectural decisions with a short window. Taken before launch they cost almost nothing. Taken after, they become a policy document explaining why the system does something it shouldn't. Everything MetaMersist has shipped reflects that timing — redaction before the model call, QR check-in instead of location, contact details private by default.
 >
-> MetaMersist is what happens when you stop solving these problems inside someone else's system and start building your own. The products are different from one another. The engineering discipline behind them is the same one, applied deliberately.
+> MetaMersist is what happens when you stop solving these problems inside someone else's systems and start building your own. The products are different from one another. The engineering discipline behind them is the same one, applied deliberately, by both of us.
 
-**Note on Form B:** if §19 resolves that MetaMersist has **two co-founders**, this section must be rewritten in the plural with a second capability profile, and the homepage version rewritten accordingly. It must not be published in the singular on the assumption that one is the "real" founder.
+**Resolved (2026-08-28):** MetaMersist has one founder and one co-founder; this section is written in the plural for both, at equal weight. If the co-founder's background differs meaningfully from the founder's (a different specialty, not just a different tenure), split the middle paragraphs into two short capability profiles rather than merging them into one voice — **[FOUNDER CONFIRMATION REQUIRED]** on whether that split is needed.
 
-## 9.4 Form C — Short bio (52 words)
+## 9.4 Form C — Short bios (48 words each)
 
-> Founder of MetaMersist, a technology venture building products for systems where the information people need is trapped — livestock markets, legal knowledge, group coordination. Background in enterprise architecture, product strategy, applied AI and machine learning, financial technology and data platforms. Interested in technology that has to work in constrained, high-trust environments.
+> **Founder:** Founder of MetaMersist, a technology venture building products for systems where the information people need is trapped — livestock markets, legal knowledge, group coordination. Background in enterprise architecture, product strategy, applied AI and machine learning, financial technology and data platforms.
 
-*Use: footer, `/about` card, OG author field, `Person` structured data, Insights byline, social profile bio.*
+> **Co-founder:** Co-founder of MetaMersist. **[FOUNDER CONFIRMATION REQUIRED — co-founder's specific background and area of focus, in the same capability-only register as above; do not leave this as a shorter or vaguer version of the founder's bio]**.
+
+*Use: footer, `/about` card, OG author field, `Person` structured data (one entry per founder), Insights bylines, social profile bios.*
 
 ## 9.5 Form D — Expertise categories
 
@@ -965,6 +967,24 @@ Displayed as plain text, not badges. Each is a capability statement naming no in
 | Speaks in | "We" | "I" — and only in the founder section and Insights bylines |
 | Appears on | Every page | `/about`, one homepage section, Insights bylines, structured data |
 | Never | Claims a personality | Becomes the product |
+
+## 9.8 Extended team
+
+MetaMersist is not a two-person site. Two further roles are confirmed and should appear — on `/about`, not the homepage, so the volume limit in §9.1 holds and the homepage stays at one founder section.
+
+| Name | Role | Status |
+|---|---|---|
+| **Mansi Vedpathak** | Youth Innovation Lead | Confirmed 2026-08-28 |
+| **Adv. D. S. Bharati** | Legal Advisor | Confirmed 2026-08-28 |
+
+**Capability descriptions:** **[FOUNDER CONFIRMATION REQUIRED]** for both — name and role are confirmed, but a one-line capability description (what they bring, in the same register as §9.4's founder bios — no employer names, no invented scope) has not yet been supplied. Do not publish a placeholder guess in its place; leave the description blank in the CMS/build rather than inventing one.
+
+**Placement rule:** these two, plus the founder and co-founder, form a single "Who's Behind This" team block on `/about`, positioned after the founder narrative (§10) rather than mixed into it — the founder section stays a *story* (experience → insight → product), while the team block is a flat, equal-weight roster. Same visual register as §9's two-column founder treatment: name, role, one capability line, no photos required, no hierarchy implied by order beyond founder-then-co-founder-then-others.
+
+**Format for each entry, once descriptions are supplied:**
+> **[Name]** — **[Role].** [One capability sentence — what they do for MetaMersist, not their history.]
+
+**Do not,** per the binding rules already governing this document: attach a law firm, court, organisation or institution name to Adv. D. S. Bharati's entry; attach a school, programme or organisation name to Mansi Vedpathak's entry; imply either role is full-time, executive, or equity-holding unless the founder confirms that framing separately.
 
 ---
 
@@ -1650,7 +1670,8 @@ Every item below is written as **[FOUNDER CONFIRMATION REQUIRED]** in the propos
 
 | # | Item | Why it is blocked | What is needed | Priority |
 |---|---|---|---|---|
-| V1 | **Founder identity — one founder or two** | The internal deck describes **two co-founders**. All founder copy in §9 is written in the singular and would be factually wrong if there are two | A decision on how the company is publicly described, and confirmation of names as they should appear | **P0 — blocks all of §9 and homepage §08** |
+| ~~V1~~ | ~~Founder identity — one founder or two~~ | **Resolved 2026-08-28.** MetaMersist has one founder and one co-founder; §9 and homepage §08 rewritten in the plural at equal weight | **[FOUNDER CONFIRMATION REQUIRED]** — public names for both, and the co-founder's specific capability profile if it differs from the founder's | Downgraded to **P1 — names only** |
+| V1b | **Extended team names/roles/descriptions** | Two further roles confirmed by the founder: Mansi Vedpathak (Youth Innovation Lead), Adv. D. S. Bharati (Legal Advisor). §9.8 added | **[FOUNDER CONFIRMATION REQUIRED]** — one capability-line description per person, in the same no-employer-names register as the founder bios | **P1 — blocks the `/about` team block in §9.8 only; does not block launch of §9's founder section** |
 | V2 | **Founder name(s) as they should appear publicly** | Not confirmed anywhere | Written confirmation | **P0** |
 | V3 | **Years of experience** ("15+ years") | Currently on the site as "Expert Team — 15+ years"; the deck attributes 15+ years to *two people combined*, which is a materially different claim | Either a confirmed personal figure the founder will stand behind, or omission | **P0** |
 | V4 | **The capability list** (§9.5 — seven categories) | Derived from the deck's placeholder language, not confirmed | Confirmation that each category is accurate | **P0** |
