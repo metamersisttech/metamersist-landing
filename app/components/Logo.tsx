@@ -1,19 +1,28 @@
 import Image from "next/image";
+import { company } from "../site";
 
+/**
+ * Wordmark lockup.
+ *
+ * Blueprint §15.2 standardises the naming: "MetaMersist" everywhere in body
+ * copy and navigation; "MetaMersist Technologies Pvt. Ltd." only in the legal
+ * line and the policy pages. The previous lockup printed "Technologies" as a
+ * second line — removed.
+ */
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <div className={`flex items-center gap-2 ${className}`}>
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <Image
         src="/images/logometamersist.svg"
-        alt="MetaMersist"
-        width={48}
-        height={48}
-        className="h-12 w-12"
+        alt=""
+        width={32}
+        height={32}
+        className="h-8 w-8"
+        priority
       />
-      <div className="flex flex-col">
-        <span className="font-semibold text-base tracking-tight">MetaMersist</span>
-        <span className="font-semibold text-gray-500 text-base tracking-tight">Technologies</span>
-      </div>
-    </div>
+      <span className="text-base font-semibold tracking-tight text-ink">
+        {company.name}
+      </span>
+    </span>
   );
 }

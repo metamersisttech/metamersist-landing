@@ -1,111 +1,223 @@
 @import "tailwindcss";
 
-/* Force light mode - override system dark mode preference */
-html {
-  color-scheme: light only;
-  background-color: #ffffff !important;
+/* ============================================================================
+   MetaMersist design system — Tailwind v4 CSS-first configuration.
+
+   Direction (WEBSITE_BLUEPRINT_V1.md §7): typography-led, generous whitespace,
+   near-monochrome with a single restrained accent. No per-product accent
+   colours, no gradient meshes, no glow.
+
+   Colour model: every token is defined as a raw value on :root (light), then
+   redefined for dark. `@theme inline` maps them into Tailwind utilities so a
+   single class (e.g. `text-ink`) is correct in both themes.
+   ========================================================================= */
+
+:root {
+  color-scheme: light dark;
+
+  /* --- Surfaces --- */
+  --mm-canvas: #ffffff;          /* page background */
+  --mm-surface: #f7f7f6;         /* subtly raised panel */
+  --mm-surface-strong: #efefed;  /* placeholder frames, chips */
+
+  /* --- Ink (text) --- */
+  --mm-ink: #14140f;             /* primary text */
+  --mm-ink-secondary: #45453e;   /* body copy at length */
+  --mm-ink-muted: #6d6d64;       /* meta, captions, labels */
+  --mm-ink-faint: #9a9a90;       /* deliberately demoted content */
+
+  /* --- Rules & lines --- */
+  --mm-rule: #e2e2de;            /* hairline separators */
+  --mm-rule-strong: #c9c9c2;
+
+  /* --- The single accent --- */
+  --mm-accent: #1c5c4b;          /* deep green; links, diagrams, focus */
+  --mm-accent-hover: #144538;
+  --mm-accent-soft: #e7efec;     /* accent-tinted wash */
+  --mm-on-accent: #ffffff;
+
+  /* --- Focus ring --- */
+  --mm-focus: #1c5c4b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --mm-canvas: #101010;
+    --mm-surface: #191918;
+    --mm-surface-strong: #232322;
+
+    --mm-ink: #f2f2ee;
+    --mm-ink-secondary: #c8c8c0;
+    --mm-ink-muted: #96968c;
+    --mm-ink-faint: #6f6f66;
+
+    --mm-rule: #2b2b29;
+    --mm-rule-strong: #3e3e3b;
+
+    --mm-accent: #7fc0aa;
+    --mm-accent-hover: #9ad2be;
+    --mm-accent-soft: #1a2622;
+    --mm-on-accent: #0d1a15;
+
+    --mm-focus: #7fc0aa;
+  }
+}
+
+/* Explicit opt-in dark, so a future theme toggle wins over the OS setting. */
+:root[data-theme="dark"] {
+  --mm-canvas: #101010;
+  --mm-surface: #191918;
+  --mm-surface-strong: #232322;
+
+  --mm-ink: #f2f2ee;
+  --mm-ink-secondary: #c8c8c0;
+  --mm-ink-muted: #96968c;
+  --mm-ink-faint: #6f6f66;
+
+  --mm-rule: #2b2b29;
+  --mm-rule-strong: #3e3e3b;
+
+  --mm-accent: #7fc0aa;
+  --mm-accent-hover: #9ad2be;
+  --mm-accent-soft: #1a2622;
+  --mm-on-accent: #0d1a15;
+
+  --mm-focus: #7fc0aa;
 }
 
 @theme inline {
-  /* Background */
-  --color-background: #ffffff;
-  --color-foreground: #0a0a0a;
+  /* Surfaces */
+  --color-canvas: var(--mm-canvas);
+  --color-surface: var(--mm-surface);
+  --color-surface-strong: var(--mm-surface-strong);
 
-  /* Primary - Sky Blue (CTAs, badges) */
-  --color-sky: #0ea5e9;
-  --color-sky-light: #38bdf8;
-  --color-sky-dark: #0891b2;
+  /* Ink */
+  --color-ink: var(--mm-ink);
+  --color-ink-secondary: var(--mm-ink-secondary);
+  --color-ink-muted: var(--mm-ink-muted);
+  --color-ink-faint: var(--mm-ink-faint);
 
-  /* Badge */
-  --color-cyan-badge: #e0f7fa;
-  --color-cyan-light: #cffafe;
+  /* Rules */
+  --color-rule: var(--mm-rule);
+  --color-rule-strong: var(--mm-rule-strong);
 
-  /* Hero Dashboard Container - Pink/Rose */
+  /* Accent */
+  --color-accent: var(--mm-accent);
+  --color-accent-hover: var(--mm-accent-hover);
+  --color-accent-soft: var(--mm-accent-soft);
+  --color-on-accent: var(--mm-on-accent);
+
+  /* Compatibility aliases — the live compliance pages under app/shivaar,
+     app/flayr and app/legalmind use `background`, `foreground`, `text-muted`
+     and `sky`. They are remapped onto the new palette rather than removed, so
+     those pages keep rendering correctly without being edited. */
+  --color-background: var(--mm-canvas);
+  --color-foreground: var(--mm-ink);
+  --color-text-muted: var(--mm-ink-muted);
+  --color-sky: var(--mm-accent);
+  --color-sky-light: var(--mm-accent-hover);
+  --color-sky-dark: var(--mm-accent-hover);
+
+  /* DEPRECATED per-product accent palette. Blueprint §7.3 removes per-product
+     accent colours; they are retained here ONLY because app/components/
+     ProjectPage.tsx (the live /shivaar, /flayr, /legalmind, /agriinsights
+     pages) still references them. Delete this block when those pages are
+     rebuilt — nothing in the new design system uses it. */
+  --color-orange: #b45309;
+  --color-orange-light: #fdf0e3;
   --color-pink: #fce7f3;
-  --color-pink-dark: #fbcfe8;
-  --color-rose: #fbcfe8;
-  --color-rose-dark: #f9a8d4;
+  --color-purple: #6d28d9;
+  --color-purple-light: #efeafd;
+  --color-teal: #0f766e;
+  --color-teal-light: #e2f2f0;
 
-  /* Section Accent Colors */
-  --color-purple: #7c3aed;
-  --color-purple-light: #ede9fe;
-  --color-orange: #f97316;
-  --color-orange-light: #fed7aa;
-  --color-teal: #14b8a6;
-  --color-teal-light: #99f6e4;
+  /* Type scale — display sizes for the statement sections. */
+  --text-display-sm: 2.25rem;
+  --text-display-sm--line-height: 1.1;
+  --text-display-sm--letter-spacing: -0.02em;
+  --text-display-md: 3rem;
+  --text-display-md--line-height: 1.05;
+  --text-display-md--letter-spacing: -0.025em;
+  --text-display-lg: 4rem;
+  --text-display-lg--line-height: 1.02;
+  --text-display-lg--letter-spacing: -0.03em;
+  --text-display-xl: 5.25rem;
+  --text-display-xl--line-height: 0.98;
+  --text-display-xl--letter-spacing: -0.035em;
 
-  /* Text */
-  --color-text-muted: #6b7280;
-
-  /* Legacy colors (for compatibility) */
-  --color-forest: #1a3a2f;
-  --color-forest-light: #2d5a49;
-  --color-amber: #d97706;
-  --color-amber-dark: #b45309;
-  --color-bone: #fafafa;
-  --color-charcoal: #171717;
-
-  /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  /* Measure — reading-column widths used by the long-form sections. */
+  --container-measure: 40rem;   /* ~640px, per §6 §03 visual direction */
+  --container-wide: 72rem;
 
   /* Fonts */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-:root {
-  /* Custom easing curves (not Tailwind utilities) */
-  --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
-  --ease-bounce: cubic-bezier(0.1, .5, 0.1, 1);
-  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+/* --- Base ------------------------------------------------------------- */
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background-color: #ffffff !important;
-  color: #0a0a0a !important;
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background-color: var(--mm-canvas);
+  color: var(--mm-ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
 }
 
-/* Override Tailwind's automatic dark mode */
-@media (prefers-color-scheme: dark) {
-
-  html,
-  body {
-    background-color: #ffffff !important;
-    color: #0a0a0a !important;
-  }
-
-  .bg-background {
-    background-color: #ffffff !important;
-  }
-
-  .text-foreground {
-    color: #0a0a0a !important;
-  }
-
-  .glass {
-    background: rgba(255, 255, 255, 0.85) !important;
-  }
+/* Real, visible focus states everywhere — keyboard only, so pointer users
+   don't get a ring on click. */
+:focus-visible {
+  outline: 2px solid var(--mm-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-/* Custom transition utilities */
+::selection {
+  background: var(--mm-accent-soft);
+  color: var(--mm-ink);
+}
+
+/* Skip link, revealed on focus. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100%;
+  z-index: 100;
+  background: var(--mm-canvas);
+  color: var(--mm-ink);
+  border: 1px solid var(--mm-rule-strong);
+  padding: 0.625rem 1rem;
+  border-radius: 0.25rem;
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Run-in lead: the bold opening sentence pattern used by §03 and §07. */
+.run-in-lead > strong:first-child {
+  color: var(--mm-ink);
+  font-weight: 600;
+}
+
+/* --- Motion ----------------------------------------------------------- */
+
 .transition-smooth {
-  transition-timing-function: var(--ease-smooth);
+  transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
   transition-duration: 500ms;
 }
 
-.transition-bounce {
-  transition-timing-function: var(--ease-bounce);
-  transition-duration: 400ms;
-}
-
-/* Scroll animation base states */
 .animate-on-scroll {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 700ms var(--ease-smooth), transform 700ms var(--ease-smooth);
+  transform: translateY(20px);
+  transition:
+    opacity 700ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 700ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .animate-on-scroll.is-visible {
@@ -113,88 +225,14 @@ body {
   transform: translateY(0);
 }
 
-/* Staggered animation delays */
-.stagger-1 {
-  transition-delay: 50ms;
-}
-
-.stagger-2 {
-  transition-delay: 100ms;
-}
-
-.stagger-3 {
-  transition-delay: 150ms;
-}
-
-.stagger-4 {
-  transition-delay: 200ms;
-}
-
-.stagger-5 {
-  transition-delay: 250ms;
-}
-
-/* Glass morphism for nav */
-.glass {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
-
-/* Gradient text for animated words - AboardHR purple to pink/magenta */
-.gradient-text {
-  background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 50%, #f43f5e 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Typewriter cursor animation */
-@keyframes blink {
-
-  0%,
-  50% {
-    opacity: 1;
-  }
-
-  51%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.cursor-blink::after {
-  content: '|';
-  animation: blink 1s infinite;
-  margin-left: 2px;
-}
-
-/* Word fade animation */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.5s ease-out forwards;
-}
-
-/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 
   .animate-on-scroll {

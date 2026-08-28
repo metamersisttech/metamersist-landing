@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Navigation } from "./Navigation";
 import { Footer } from "./Footer";
-import { footer } from "../content";
+import { contact } from "../site";
 import type { Project, ProjectAccent } from "../projects";
 
 const accentStyles: Record<
@@ -81,7 +81,7 @@ export function ProjectPage({ project }: { project: Project }) {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
-                href={`mailto:${footer.contact.email}?subject=${encodeURIComponent(`${project.name} — Enquiry`)}`}
+                href={`mailto:${contact.email}?subject=${encodeURIComponent(`${project.name} — Enquiry`)}`}
                 className="inline-flex items-center justify-center rounded-full bg-sky px-6 py-3 text-lg font-medium text-white transition-all duration-300 hover:bg-sky-light active:scale-[0.98]"
               >
                 Get in Touch
@@ -243,7 +243,7 @@ export function ProjectPage({ project }: { project: Project }) {
               {project.cta.sub}
             </p>
             <a
-              href={`mailto:${footer.contact.email}?subject=${encodeURIComponent(`${project.name} — Enquiry`)}`}
+              href={`mailto:${contact.email}?subject=${encodeURIComponent(`${project.name} — Enquiry`)}`}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-8 py-4 text-lg font-medium text-background transition-all duration-300 hover:opacity-90 active:scale-[0.98]"
             >
               Get in Touch
