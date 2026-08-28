@@ -4,46 +4,36 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Navigation } from "./Navigation";
 import { Footer } from "./Footer";
 import { contact } from "../site";
-import type { Project, ProjectAccent } from "../projects";
+import type { Project } from "../projects";
 
-const accentStyles: Record<
-  ProjectAccent,
-  { text: string; softBg: string; chip: string; numberBg: string }
-> = {
-  orange: {
-    text: "text-orange",
-    softBg: "bg-orange-light",
-    chip: "bg-orange-light text-orange",
-    numberBg: "bg-orange",
-  },
-  pink: {
-    text: "text-pink-600",
-    softBg: "bg-pink",
-    chip: "bg-pink text-pink-600",
-    numberBg: "bg-pink-600",
-  },
-  purple: {
-    text: "text-purple",
-    softBg: "bg-purple-light",
-    chip: "bg-purple-light text-purple",
-    numberBg: "bg-purple",
-  },
-  teal: {
-    text: "text-teal",
-    softBg: "bg-teal-light",
-    chip: "bg-teal-light text-teal",
-    numberBg: "bg-teal",
-  },
+/**
+ * Neutral palette (WEBSITE_BLUEPRINT_V1.md §7.3).
+ *
+ * These pages previously carried a per-product accent colour — orange for
+ * Shivaar, pink for Flayr, purple for LegalNib, teal for AgriInsights. The
+ * blueprint removes per-product accents: four palettes on one site read as four
+ * companies, and the colour was doing identity work that the content should do.
+ * Every product page now uses the one site accent and the shared ink/rule
+ * tokens, so the deprecated per-product colour variables could be deleted from
+ * globals.css entirely.
+ */
+const surface = {
+  text: "text-accent",
+  softBg: "bg-surface",
+  numberBg: "bg-accent",
 };
 
+/**
+ * Stage is communicated by the label, not by a colour. Production and In
+ * Development are distinguished by contrast — the quieter treatment on
+ * In Development is the honesty, per the blueprint's stage rules.
+ */
 const statusStyles = {
-  live: "bg-green-100 text-green-700",
-  development: "bg-amber-100 text-amber-700",
+  live: "border-accent/40 text-accent",
+  development: "border-rule-strong text-ink-muted",
 };
 
 export function ProjectPage({ project }: { project: Project }) {
-  const accent = accentStyles[project.accent];
-
   return (
     <>
       <Navigation />
@@ -63,7 +53,7 @@ export function ProjectPage({ project }: { project: Project }) {
 
             <div className="mb-8 flex justify-center">
               <span
-                className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-medium ${statusStyles[project.status]}`}
+                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm font-medium ${statusStyles[project.status]}`}
               >
                 <span className="w-2 h-2 rounded-full bg-current" />
                 {project.statusLabel}
@@ -72,7 +62,7 @@ export function ProjectPage({ project }: { project: Project }) {
 
             <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight leading-[1.15] mb-8">
               {project.headline.before}{" "}
-              <span className={accent.text}>{project.headline.accent}</span>
+              <span className={surface.text}>{project.headline.accent}</span>
             </h1>
 
             <p className="text-text-muted text-lg sm:text-xl font-medium leading-relaxed max-w-2xl mx-auto mb-10">
@@ -98,7 +88,7 @@ export function ProjectPage({ project }: { project: Project }) {
 
         {/* Image banner */}
         <section className="mx-auto w-full max-w-[95%] mb-16 lg:mb-24">
-          <div className={`${accent.softBg} rounded-3xl p-4 sm:p-6 lg:p-8`}>
+          <div className={`${surface.softBg} rounded-3xl p-4 sm:p-6 lg:p-8`}>
             <div className="relative rounded-2xl overflow-hidden shadow-sm aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
               <Image
                 src={project.image}
@@ -115,7 +105,7 @@ export function ProjectPage({ project }: { project: Project }) {
                 {project.stats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="bg-white/70 rounded-2xl px-6 py-5 text-center"
+                    className="rounded-2xl border border-rule bg-canvas px-6 py-5 text-center"
                   >
                     <p className="text-2xl sm:text-3xl font-bold tracking-tight">
                       {stat.value}
@@ -133,7 +123,7 @@ export function ProjectPage({ project }: { project: Project }) {
         {/* Features */}
         <section className="py-8 lg:py-12 px-4 sm:px-6 max-w-5xl mx-auto">
           <div className="max-w-3xl mx-auto text-center mb-12">
-            <p className={`font-semibold text-xl mb-4 ${accent.text}`}>
+            <p className={`font-semibold text-xl mb-4 ${surface.text}`}>
               {project.featuresBadge}
             </p>
             <h2 className="text-4xl sm:text-5xl font-bold tracking-tight">
@@ -147,12 +137,12 @@ export function ProjectPage({ project }: { project: Project }) {
               return (
                 <div
                   key={feature.title}
-                  className="bg-gray-50 rounded-3xl p-8 hover:bg-gray-100 transition-colors"
+                  className="rounded-3xl border border-rule bg-surface p-8 transition-colors hover:bg-surface-strong"
                 >
                   <div
-                    className={`w-12 h-12 rounded-2xl ${accent.softBg} flex items-center justify-center mb-5`}
+                    className={`w-12 h-12 rounded-2xl ${surface.softBg} flex items-center justify-center mb-5`}
                   >
-                    <Icon className={`w-6 h-6 ${accent.text}`} strokeWidth={1.75} />
+                    <Icon className={`w-6 h-6 ${surface.text}`} strokeWidth={1.75} />
                   </div>
                   <h3 className="text-xl font-bold mb-2">{feature.title}</h3>
                   <p className="text-text-muted leading-relaxed">
@@ -167,7 +157,7 @@ export function ProjectPage({ project }: { project: Project }) {
         {/* How it works */}
         <section className="py-16 lg:py-20 px-4 sm:px-6 max-w-5xl mx-auto">
           <div className="max-w-3xl mx-auto">
-            <p className={`font-semibold text-xl mb-4 ${accent.text}`}>
+            <p className={`font-semibold text-xl mb-4 ${surface.text}`}>
               {project.stepsBadge}
             </p>
             <h2 className="text-4xl sm:text-5xl font-bold tracking-tight mb-12">
@@ -178,7 +168,7 @@ export function ProjectPage({ project }: { project: Project }) {
               {project.steps.map((step, index) => (
                 <div key={step.title} className="flex gap-5">
                   <div
-                    className={`w-10 h-10 rounded-full ${accent.numberBg} text-white flex items-center justify-center font-bold text-lg flex-shrink-0`}
+                    className={`w-10 h-10 rounded-full ${surface.numberBg} text-white flex items-center justify-center font-bold text-lg flex-shrink-0`}
                   >
                     {index + 1}
                   </div>
@@ -201,7 +191,7 @@ export function ProjectPage({ project }: { project: Project }) {
                 {project.stack.map((item) => (
                   <span
                     key={item}
-                    className="px-4 py-2 rounded-full bg-foreground/5 text-sm font-medium"
+                    className="rounded-full border border-rule px-4 py-2 text-sm font-medium"
                   >
                     {item}
                   </span>
@@ -215,13 +205,13 @@ export function ProjectPage({ project }: { project: Project }) {
         {project.roadmap && (
           <section className="py-8 lg:py-12 px-4 sm:px-6 max-w-5xl mx-auto">
             <div className="max-w-3xl mx-auto">
-              <p className={`font-semibold text-xl mb-4 ${accent.text}`}>
+              <p className={`font-semibold text-xl mb-4 ${surface.text}`}>
                 On the roadmap
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
                 {project.roadmap.map((item) => (
-                  <div key={item.label} className="bg-gray-50 rounded-3xl p-8">
-                    <span className="inline-block px-2 py-0.5 text-xs font-medium bg-amber-100 text-amber-700 rounded-full mb-4">
+                  <div key={item.label} className="rounded-3xl border border-rule bg-surface p-8">
+                    <span className="mb-4 inline-block rounded-full border border-rule-strong px-2 py-0.5 text-xs font-medium text-ink-muted">
                       Coming soon
                     </span>
                     <h3 className="text-xl font-bold mb-2">{item.label}</h3>
@@ -235,7 +225,7 @@ export function ProjectPage({ project }: { project: Project }) {
 
         {/* CTA */}
         <section className="py-16 lg:py-24 px-4 sm:px-6 max-w-5xl mx-auto">
-          <div className={`${accent.softBg} rounded-3xl px-6 py-16 sm:py-20 text-center`}>
+          <div className={`${surface.softBg} rounded-3xl px-6 py-16 sm:py-20 text-center`}>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
               {project.cta.heading}
             </h2>

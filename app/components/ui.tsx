@@ -8,7 +8,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { Stage } from "../site";
+import type { CapabilityStage } from "../site";
 
 /* ------------------------------------------------------------------ layout */
 
@@ -197,7 +197,7 @@ export function StageChip({
   detail,
   className = "",
 }: {
-  stage: Stage;
+  stage: CapabilityStage;
   detail?: string;
   className?: string;
 }) {

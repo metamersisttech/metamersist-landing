@@ -279,3 +279,260 @@ export const footer = {
     },
   ],
 } as const;
+
+/* ---------------------------------------------------------------------------
+ * Product detail — the seven-field format the blueprint fixes in §8.1, used by
+ * /products. Transcribed from §8.3–§8.6. Keyed by the product `name` above so
+ * the two structures cannot drift apart.
+ *
+ * Deliberately absent: any user count, any launch date, any app-store link.
+ * Blueprint §8.3–§8.5 record every one of those as unconfirmed.
+ * ------------------------------------------------------------------------ */
+
+export interface ProductDetail {
+  /** §8.x "The problem". */
+  problem: string;
+  /** §8.x "What's being changed". */
+  change: string;
+  /** §8.x "Where technology fits". */
+  technology: string;
+  /** §8.x "Evidence" — only independently checkable facts. */
+  evidence: string[];
+  /** §8.x "What's next" — direction, each carrying its own stage. */
+  next: { label: string; stage: Stage }[];
+}
+
+export const productDetail: Record<string, ProductDetail> = {
+  Shivaar: {
+    problem:
+      "Livestock trade runs through brokers who hold the price information that both the buyer and the seller lack. The gap between what the broker knows and what the farmer knows is the broker’s margin, and it comes out of the farmer’s income.",
+    change:
+      "The intermediary is removed rather than made more efficient. Farmers list their own livestock with photographs and details, pricing is visible, and discovery is based on proximity. Contact details stay hidden from other users until the seller chooses to share them — being findable and being reachable are separated deliberately. Localised weather information is built in so market trips and animal care can be planned.",
+    technology:
+      "Deliberately modest, and that is the point. Shivaar runs on Android, location services, weather data and secure authentication. It is not an AI product and we do not describe it as one. The problem was access to a market and to price information; that required a marketplace, not a model. Applying one anyway would have added cost the farmer pays for our benefit.",
+    evidence: [
+      "A shipped Android product with published privacy and data-deletion policies, both hosted on this site.",
+      "Operating market: Maharashtra.",
+      "No usage figures are published. We have none we can define and source, so we publish none.",
+    ],
+    next: [
+      {
+        label: "Computer-vision screening for livestock health from photographs",
+        stage: "In Development",
+      },
+      {
+        label: "Price forecasting, to help sellers time the market",
+        stage: "In Development",
+      },
+    ],
+  },
+  LegalNib: {
+    problem:
+      "The knowledge an advocate needs is in a public corpus — statutes, High Court and Supreme Court judgements. It is open to anyone. But finding which parts matter for a specific matter is the expensive part, and that traversal cost is a large share of what legal expertise actually charges for.",
+    change:
+      "The retrieval, not the judgement. LegalNib takes the case facts, retrieves the relevant statutes and precedents from the Indian legal corpus, and drafts from what it retrieved — with citations, so the advocate verifies rather than trusts. Case facts can be typed, dictated, or pulled from a court document by scanning its eCourt QR code. Cases, clients, hearings and documents are managed in one place with notifications.",
+    technology:
+      "This is the product where technology genuinely determines the outcome, and the architecture reflects it. A retrieval pipeline over the Indian legal corpus. Agents running an explicit four-stage sequence — query rewrite, retrieval, synthesis, citation — rather than one opaque model call. A hosted large-language-model API for generation. Speech-to-text for dictated intake, with raw audio deleted after transcription. Server-side redaction replacing phone numbers, emails and identity numbers with placeholder tokens before any model call. Court QR ingestion that stores no image.",
+    evidence: [
+      "A shipped product with a published privacy policy, hosted on this site.",
+      "Server-side redaction before the model call, and no training on customer data — structural properties, not policy statements.",
+      "No usage figures are published. Retrieval quality has not been measured in a way we would defend, so we make no accuracy claim.",
+    ],
+    next: [
+      {
+        label: "Self-hosted inference, replacing the hosted model API",
+        stage: "Planned",
+      },
+      { label: "A legal-domain-adapted model", stage: "Planned" },
+    ],
+  },
+  Flayr: {
+    problem:
+      "Most plans between friends don’t fail because anyone changed their mind. They fail because coordinating them — who’s in, where, who books, who pays, who owes what afterwards — is spread across a chat thread, a maps app, a booking site and a payment app, and the total friction exceeds the value of the evening at the moment someone has to start.",
+    change:
+      "The loop is compressed into one flow. Signal your group with one tap and see who’s in. Discover venues on a map. Book a table and pay in-app. Check in at the venue. Split the bill across the group. Keep the night with photos and mood tags.",
+    technology:
+      "Mobile on Android and iOS, maps, payments, and QR verification. The most interesting decision is subtractive: attendance is confirmed by scanning a QR code at the venue rather than by reading the user’s location. That was the harder implementation and the right one — a capability that isn’t built cannot leak. There is no preference-learning in Flayr today.",
+    evidence: [
+      "Shipped on Android and iOS, with published privacy, data-deletion and safety-standards policies, all hosted on this site.",
+      "Named third-party integrations: Razorpay for payments, Ola Maps for venue discovery.",
+      "Two live cities: Pune and Mumbai. No user figures are published.",
+    ],
+    next: [
+      {
+        label: "Suggestions informed by a group’s preferences",
+        stage: "In Development",
+      },
+    ],
+  },
+  AgriInsights: {
+    problem:
+      "Satellite imagery, soil profiles and weather forecasts exist for effectively every field in India. The farmer deciding what to plant this season has usable access to none of them. The data isn’t missing; it is unreachable, in the wrong format, and mostly in the wrong language.",
+    change:
+      "Three data streams are combined into one recommendation — which crop, when, and why — delivered conversationally in the farmer’s own language rather than as an English-only dashboard.",
+    technology:
+      "It reuses the retrieval-and-agent architecture already running in LegalNib. That is the point worth stating plainly: the same substrate redeployed into an unrelated domain is what distinguishes a company from a collection of apps.",
+    evidence: [
+      "None. The product does not exist yet, and nothing described here works today.",
+    ],
+    next: [
+      {
+        label:
+          "Multi-source advisory combining satellite, soil and weather data",
+        stage: "In Development",
+      },
+    ],
+  },
+};
+
+/* ---------------------------------------------------------------------------
+ * Stage legend — blueprint §11.3. Rendered before any product appears.
+ * ------------------------------------------------------------------------ */
+
+export const stageLegend: {
+  label: string;
+  meaning: string;
+  note?: string;
+}[] = [
+  {
+    label: "Production",
+    meaning: "Shipped, publicly available, in use by real people today.",
+  },
+  {
+    label: "Beta",
+    meaning: "Shipped to a limited group, not generally available.",
+    note: "Nothing is currently at this stage.",
+  },
+  {
+    label: "In Development",
+    meaning:
+      "Actively being built. Not available to anyone outside the team. Nothing described under this label works yet.",
+  },
+  {
+    label: "Research",
+    meaning: "A question we’re investigating. It may never become a product.",
+  },
+  {
+    label: "Planned",
+    meaning: "Intended, not started.",
+  },
+];
+
+/* ---------------------------------------------------------------------------
+ * Capability matrix — blueprint §12.3. Every capability, with its stage and
+ * where it is used. The honest negatives are included; nothing here is
+ * unevidenced, and no capability is listed in the present tense before it runs.
+ * ------------------------------------------------------------------------ */
+
+/** Research is a stage that only the capability matrix uses (§8.2). */
+export type CapabilityStage = Stage | "Research";
+
+export interface Capability {
+  name: string;
+  what: string;
+  why: string;
+  where: string;
+  stage: CapabilityStage;
+}
+
+export const capabilities: Capability[] = [
+  {
+    name: "Retrieval and grounding",
+    what: "A pipeline that searches the Indian legal corpus for the statutes and judgements relevant to a specific matter, and constrains the draft to what it found.",
+    why: "A model asked a legal question produces a confident answer whether or not it has grounds for one. Grounding the output in retrieved sources — and citing them — makes the result checkable rather than merely plausible.",
+    where: "LegalNib. Being reused in AgriInsights.",
+    stage: "Production",
+  },
+  {
+    name: "Agent orchestration",
+    what: "Multi-step reasoning run as explicit stages — query rewrite, retrieval, synthesis, citation — rather than as a single model call.",
+    why: "Explicit stages can be inspected, measured and improved individually. A single opaque call can only be replaced wholesale.",
+    where: "LegalNib. Being reused in AgriInsights.",
+    stage: "Production",
+  },
+  {
+    name: "Privacy and data minimisation architecture",
+    what: "Server-side replacement of personal identifiers with placeholder tokens before any model call; deletion of dictated audio after transcription; QR-based attendance verification instead of location; seller contact details withheld until shared.",
+    why: "These are structural properties rather than policy statements. A capability that is not built cannot be leaked, subpoenaed or repurposed.",
+    where: "LegalNib, Flayr and Shivaar.",
+    stage: "Production",
+  },
+  {
+    name: "Mobile delivery",
+    what: "Android and iOS applications built for inexpensive devices and unreliable connections.",
+    why: "Our users are not on the best hardware or the best network. Designing for the worst case as the default is what makes these products usable at all.",
+    where: "Shivaar (Android), Flayr (Android and iOS).",
+    stage: "Production",
+  },
+  {
+    name: "Transactional and real-time systems",
+    what: "Marketplace listings and discovery, location-aware search, venue bookings, payments, QR verification, notifications.",
+    why: "These are systems where being approximately right is the same as being wrong. A booking either exists or it doesn’t; a payment either settled or it didn’t.",
+    where: "Shivaar (marketplace, discovery), Flayr (bookings, payments, check-in, bill splits).",
+    stage: "Production",
+  },
+  {
+    name: "Speech and document intake",
+    what: "Speech-to-text for dictated case facts, with raw audio deleted after transcription; eCourt QR scanning that pulls case data without storing the image.",
+    why: "The fastest way to get information into a system is the way the user already communicates. The deletion and the non-storage are what make that acceptable.",
+    where: "LegalNib.",
+    stage: "Production",
+  },
+  {
+    name: "Computer vision",
+    what: "Livestock health screening from photographs.",
+    why: "A farmer noticing a health problem earlier changes what the animal is worth and what the treatment costs.",
+    where: "Shivaar.",
+    stage: "In Development",
+  },
+  {
+    name: "Predictive intelligence",
+    what: "Price forecasting, to help sellers time the market.",
+    why: "Timing is one of the few levers a smallholder actually controls.",
+    where: "Shivaar.",
+    stage: "In Development",
+  },
+  {
+    name: "Multi-source data systems",
+    what: "Combining satellite imagery, soil profiles and weather data into one advisory.",
+    why: "The data exists for effectively every field. The fusion is the missing step.",
+    where: "AgriInsights.",
+    stage: "In Development",
+  },
+  {
+    name: "Retrieval quality measurement",
+    what: "Measuring whether grounded outputs are actually better, and by how much.",
+    why: "It would convert the grounding claim from an architectural one into a proven one.",
+    where: "Not started.",
+    stage: "Research",
+  },
+  {
+    name: "Self-hosted inference",
+    what: "Moving generation from a hosted model API to models we run ourselves.",
+    why: "It would lower per-query cost and keep sensitive data on infrastructure we control.",
+    where: "Would apply to LegalNib first.",
+    stage: "Planned",
+  },
+  {
+    name: "Domain-adapted legal model",
+    what: "Adapting a model on Indian statutes and judgements for higher precision than a general-purpose model.",
+    why: "A general-purpose model knows a little law. An adapted one would know this corpus.",
+    where: "Would apply to LegalNib.",
+    stage: "Planned",
+  },
+];
+
+/* ---------------------------------------------------------------------------
+ * Principles — blueprint §10.3 block A8. Kept at exactly this length.
+ * ------------------------------------------------------------------------ */
+
+export const principles = [
+  "State the problem before the solution.",
+  "Label the stage, every time, everywhere.",
+  "Publish no number we cannot define and source.",
+  "Ground the answer, and cite it.",
+  "Collect only what the job requires.",
+  "Build for the worst conditions, not the best.",
+  "Remove a step before adding a feature.",
+  "Say what we don’t have yet.",
+] as const;

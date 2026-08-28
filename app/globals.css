@@ -118,19 +118,6 @@
   --color-sky-light: var(--mm-accent-hover);
   --color-sky-dark: var(--mm-accent-hover);
 
-  /* DEPRECATED per-product accent palette. Blueprint §7.3 removes per-product
-     accent colours; they are retained here ONLY because app/components/
-     ProjectPage.tsx (the live /shivaar, /flayr, /legalmind, /agriinsights
-     pages) still references them. Delete this block when those pages are
-     rebuilt — nothing in the new design system uses it. */
-  --color-orange: #b45309;
-  --color-orange-light: #fdf0e3;
-  --color-pink: #fce7f3;
-  --color-purple: #6d28d9;
-  --color-purple-light: #efeafd;
-  --color-teal: #0f766e;
-  --color-teal-light: #e2f2f0;
-
   /* Type scale — display sizes for the statement sections. */
   --text-display-sm: 2.25rem;
   --text-display-sm--line-height: 1.1;
