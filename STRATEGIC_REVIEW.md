@@ -24,7 +24,7 @@ MetaMersist (company)
                            └── Future (ambition)
 ```
 
-**Design principle that governs the whole architecture:** MetaMersist must read as a *technology and product innovation layer*, of which Shivaar, LegalMind and Flayr are the **current manifestations** — not as a company defined by those three names. If a fourth product in a fourth industry launched next year, nothing in the positioning, navigation or homepage narrative should need rewriting. The current site fails this test badly (see §1).
+**Design principle that governs the whole architecture:** MetaMersist must read as a *technology and product innovation layer*, of which Shivaar, LegalNib and Flayr are the **current manifestations** — not as a company defined by those three names. If a fourth product in a fourth industry launched next year, nothing in the positioning, navigation or homepage narrative should need rewriting. The current site fails this test badly (see §1).
 
 **Must NOT feel like** — the eleven failure modes this site is scored against throughout:
 IT services company · outsourcing shop · freelancer portfolio · agriculture-only company · random app collection · AI-hype site · generic startup template · consulting brochure · NGO · personal résumé site · buzzword-filled site.
@@ -57,10 +57,10 @@ Nav is three links — Solutions, About Us, Contact — plus a "Get Started" but
 
 ### 1.2 What is working
 
-1. **The product pages are genuinely good.** `app/projects.ts` is the strongest asset in the repo. Each product has a real problem framing, concrete feature list, an honest "how it works" sequence, a named stack, and a roadmap. Shivaar's "no middlemen, privacy-first contact" and LegalMind's "PII is redacted server-side before any AI processing" are specific, verifiable-sounding, non-hyped claims. This is the tone the *entire site* should have.
+1. **The product pages are genuinely good.** `app/projects.ts` is the strongest asset in the repo. Each product has a real problem framing, concrete feature list, an honest "how it works" sequence, a named stack, and a roadmap. Shivaar's "no middlemen, privacy-first contact" and LegalNib's "PII is redacted server-side before any AI processing" are specific, verifiable-sounding, non-hyped claims. This is the tone the *entire site* should have.
 2. **A single schema already governs products** (`Project` interface). The consistent-storytelling structure the brief asks for is 70% built — it just needs a different set of fields (§9).
 3. **Honest status labels exist.** `status: "development"` and `"In Development"` on AgriInsights is a good instinct that the homepage then undermines.
-4. **Restraint in places.** LegalMind's "Trains on your data: Never" and Flayr's "GPS tracking: None" are excellent trust signals — concrete negatives are more credible than superlatives.
+4. **Restraint in places.** LegalNib's "Trains on your data: Never" and Flayr's "GPS tracking: None" are excellent trust signals — concrete negatives are more credible than superlatives.
 5. **Technically clean base.** Next.js App Router, typed content layer separated from components, working sitemap and robots. Content changes don't require touching components. That is a real advantage for the rewrite.
 6. **Compliance pages exist.** Privacy and deletion policies signal a company that has actually shipped to app stores.
 
@@ -69,7 +69,7 @@ Nav is three links — Solutions, About Us, Contact — plus a "Get Started" but
 1. **The company is defined by two verticals it will outgrow.** Title tag: `MetaMersist | AI-Powered AgriTech & LegalTech Platform`. This is architecture-as-boxes. Flayr — a live product in two cities — does not fit either box, which is precisely what makes the portfolio read as random.
 2. **"AI" is doing all the positioning work.** Counting the homepage content file: "AI" appears in the hero headline, badge, subheading, the products badge ("Our AI Products"), the products title ("AI Built for Real Problems"), three of four product descriptions, the tech section title ("AI-First"), two of four GetStarted cards ("Production AI", "AI-Powered"), and the footer tagline ("AI that creates impact"). **AI is the subject of the company rather than a tool it uses.** This is the AI-hype failure mode, verbatim.
 3. **There is no founder anywhere.** The only human signal on the entire site is a card titled "Expert Team" reading *"15+ years of enterprise, fintech & deep learning expertise."* For a founder-led venture whose credibility *is* the founder's depth, this is the single biggest omission.
-4. **Unverifiable and self-contradicting metrics.** The hero dashboard object declares `AI Models Live: 6+`, `Avg Inference: <500ms`, `GPU-Trained: 100%`, while the rendered mockup immediately below hardcodes *"3 models"* and a green pill reading *"GPU inference active."* The project's own pitch deck states LegalMind runs on a **hosted API** and that self-hosted GPU inference is a *future* ask. The site claims as present tense what the deck describes as a plan.
+4. **Unverifiable and self-contradicting metrics.** The hero dashboard object declares `AI Models Live: 6+`, `Avg Inference: <500ms`, `GPU-Trained: 100%`, while the rendered mockup immediately below hardcodes *"3 models"* and a green pill reading *"GPU inference active."* The project's own pitch deck states LegalNib runs on a **hosted API** and that self-hosted GPU inference is a *future* ask. The site claims as present tense what the deck describes as a plan.
 5. **Product claims contradict the product pages.** The homepage calls Flayr an *"AI-powered social platform that learns your preferences"*; Flayr's own page lists that under **roadmap** ("Smarter suggestions"). The homepage groups Shivaar under "Our AI Products" while its own card says AI features are *"on the roadmap."*
 6. **Claimed customers that aren't evidenced.** Footer: *"Join farmers and enterprises already running on MetaMersist's AI infrastructure."* No enterprise customer appears anywhere in the repo. *Needs founder confirmation — if there are none, this must be removed.*
 7. **"About Us" leads to a technology blurb.** The `#about` anchor resolves to `FeatureIntro`, headlined *"Built on AI, 🧠⚡🔬 not just software."* A visitor clicking "About Us" learns nothing about who MetaMersist is.
@@ -129,14 +129,14 @@ These are binding on every piece of copy produced from this document.
 
 ---
 
-## 3. The product philosophy connecting Shivaar, LegalMind and Flayr
+## 3. The product philosophy connecting Shivaar, LegalNib and Flayr
 
 Read the products' own pages, ignore the marketing layer, and a genuine thesis is visible:
 
 | Product | The system it confronts | What it removes |
 |---|---|---|
 | **Shivaar** | Livestock trade mediated by brokers who control price information | The information asymmetry that lets an intermediary take the margin |
-| **LegalMind** | Legal knowledge locked in an enormous corpus only specialists can traverse | The retrieval cost that makes expertise expensive |
+| **LegalNib** | Legal knowledge locked in an enormous corpus only specialists can traverse | The retrieval cost that makes expertise expensive |
 | **Flayr** | Group coordination that dies in a chat thread — who's in, where, who pays | The friction that stops a plan becoming an event |
 | **AgriInsights** *(dev)* | Agronomic decisions made without the data that exists but isn't reachable | The gap between available data and the decision that needs it |
 
@@ -154,10 +154,10 @@ This is a real philosophy, it is not a buzzword, it is provably present in the p
 
 Not "we use AI." The defensible version, all of it evidenced in `app/projects.ts`:
 
-1. **Grounded over generative.** LegalMind's entire architecture is retrieval-first — query rewrite → retrieval → synthesis → *citation*. The output is tethered to a corpus. In domains where a wrong answer has consequences, that is the only responsible design.
+1. **Grounded over generative.** LegalNib's entire architecture is retrieval-first — query rewrite → retrieval → synthesis → *citation*. The output is tethered to a corpus. In domains where a wrong answer has consequences, that is the only responsible design.
 2. **Privacy as architecture, not policy.** Server-side PII redaction *before* any model call. Raw audio deleted after transcription. QR check-in explicitly instead of GPS. Contact details withheld until the user shares them. These are structural decisions, not a privacy page.
 3. **Vernacular and low-friction by default.** "In your language", "not English-only dashboards", listings created "in minutes." Designed for the user who has the least patience and the worst connection.
-4. **The same substrate, reapplied.** AgriInsights is explicitly built on "the same RAG and LangGraph agent pattern already running in production in LegalMind." That is the platform argument — and it's the honest one: MetaMersist has an approach it can redeploy into new domains, which is precisely why it isn't a random app collection.
+4. **The same substrate, reapplied.** AgriInsights is explicitly built on "the same RAG and LangGraph agent pattern already running in production in LegalNib." That is the platform argument — and it's the honest one: MetaMersist has an approach it can redeploy into new domains, which is precisely why it isn't a random app collection.
 5. **Reality as the feedback loop.** Products are shipped into real markets (Maharashtra, Pune, Mumbai) and shaped by what happens there.
 
 ---
@@ -219,7 +219,7 @@ Lead with the founder; products as a body of work.
 
 ### Option D — **RECOMMENDED** — Problem-led technology venture, founder-backed
 
-> **MetaMersist is a technology venture that finds systems where good decisions are blocked by trapped information, and builds products that unlock it.** Founder-led, with deep enterprise technology and product experience behind the engineering. Shivaar, LegalMind and Flayr are the current expressions of that method — not the definition of the company.
+> **MetaMersist is a technology venture that finds systems where good decisions are blocked by trapped information, and builds products that unlock it.** Founder-led, with deep enterprise technology and product experience behind the engineering. Shivaar, LegalNib and Flayr are the current expressions of that method — not the definition of the company.
 
 | Dimension | Score | Note |
 |---|---|---|
@@ -243,8 +243,8 @@ Lead with the founder; products as a body of work.
 Four structural mechanisms, in priority order:
 
 1. **A stated method, shown before the products.** Section 03 of the homepage (§8) describes *how* MetaMersist picks and attacks problems. Products then arrive as *proof the method works*, not as a menu. Sequence is the fix: method-then-products reads as a company; products-then-method reads as a portfolio.
-2. **One identical narrative shape for every product** (§9.2). When Shivaar, LegalMind and Flayr are each told as Problem → Insight → Approach → Technology → Stage → Evidence → Next, the *shape* carries the coherence even though the domains differ. Divergent formats are what make a portfolio look accidental.
-3. **Name the shared substrate explicitly.** The retrieval + agent + privacy-first stack is genuinely reused across LegalMind and AgriInsights (the repo says so). Saying "the same architecture, redeployed" converts four products into one platform with four applications.
+2. **One identical narrative shape for every product** (§9.2). When Shivaar, LegalNib and Flayr are each told as Problem → Insight → Approach → Technology → Stage → Evidence → Next, the *shape* carries the coherence even though the domains differ. Divergent formats are what make a portfolio look accidental.
+3. **Name the shared substrate explicitly.** The retrieval + agent + privacy-first stack is genuinely reused across LegalNib and AgriInsights (the repo says so). Saying "the same architecture, redeployed" converts four products into one platform with four applications.
 4. **Rank and stage them honestly.** Live products lead. In-development products are visually and hierarchically subordinate — a separate, quieter tier. Four equal-weight cards where two are aspirational is what makes the set feel arbitrary.
 
 ---
@@ -366,7 +366,7 @@ Understated. One line and two links: *"Explore what we're building"* / *"Start a
 - *Evidence:* "2,400+ farmers" — *needs founder confirmation of definition (registered? monthly active?) and source before republishing.*
 - *Next:* Computer-vision livestock health screening; price forecasting. Labelled as direction.
 
-**LegalMind AI** — Legal drafting
+**LegalNib AI** — Legal drafting
 - *Problem:* The knowledge an advocate needs exists in a vast public corpus that is expensive to traverse.
 - *Why it matters:* Retrieval cost is what makes legal expertise expensive.
 - *Approach:* Ground every output in the retrieved corpus and cite it — because in law, an unsourced answer is worthless.
@@ -387,7 +387,7 @@ Understated. One line and two links: *"Explore what we're building"* / *"Start a
 **AgriInsights** — Crop advisory
 - *Problem:* Satellite, soil and weather data exist for every field; the farmer deciding what to plant has none of it.
 - *Approach:* Combine the three streams into one plain-language recommendation in the farmer's own language.
-- *Technology:* The retrieval-and-agent architecture already running in LegalMind, redeployed. **This is the platform proof point — surface it prominently.**
+- *Technology:* The retrieval-and-agent architecture already running in LegalNib, redeployed. **This is the platform proof point — surface it prominently.**
 - *Stage:* **In development.** Must be visually subordinate everywhere.
 - *Evidence:* None. It does not exist yet — say exactly that.
 - *Next:* The "within 12 months" commitment should be softened or removed unless the founder wants to be held to it publicly.
@@ -396,7 +396,7 @@ Understated. One line and two links: *"Explore what we're building"* / *"Start a
 
 Three tiers, which is what makes the set legible:
 
-- **Tier 1 — Live products:** Shivaar, LegalMind AI, Flayr. Full weight, full pages, evidence where it exists.
+- **Tier 1 — Live products:** Shivaar, LegalNib AI, Flayr. Full weight, full pages, evidence where it exists.
 - **Tier 2 — In development:** AgriInsights. Clearly labelled, visually quieter, no launch promise.
 - **Tier 3 — Shared foundation:** the retrieval + agent + privacy-first substrate, described once on the Technology page and referenced from products. This tier is what makes MetaMersist a company rather than a collection.
 
@@ -422,7 +422,7 @@ Every capability is stated as *problem → why this technology → what we actua
 
 | Capability | Frame it as | Status per repo |
 |---|---|---|
-| **Retrieval / grounding** | "In domains where a wrong answer has consequences, every answer must be traceable to a source. We retrieve first, generate second, and cite." | **Live** (LegalMind). Lead with this — it's the most defensible thing on the site |
+| **Retrieval / grounding** | "In domains where a wrong answer has consequences, every answer must be traceable to a source. We retrieve first, generate second, and cite." | **Live** (LegalNib). Lead with this — it's the most defensible thing on the site |
 | **Agent orchestration** | "Real questions need several steps — reframe, retrieve, reason, attribute. We run that as an explicit sequence rather than one opaque call." | **Live** (LangGraph) |
 | **Privacy-preserving architecture** | "Sensitive data is stripped before it reaches a model. Location isn't collected when a QR scan will do." | **Live**, and genuinely differentiating |
 | **Vernacular / accessibility** | "A recommendation in a language the user doesn't read is not a recommendation." | **Live** in intent; verify actual language coverage |
@@ -456,7 +456,7 @@ Every capability is stated as *problem → why this technology → what we actua
 | Needed | Why | Priority |
 |---|---|---|
 | A verified, defined Shivaar user number | Currently the site's load-bearing metric with no stated definition | **P0** |
-| LegalMind usage — drafts generated, queries served | Only proof the flagship is used | **P0** |
+| LegalNib usage — drafts generated, queries served | Only proof the flagship is used | **P0** |
 | Product screenshots / short screen recordings | The most efficient credibility instrument available and the cheapest to produce | **P0** |
 | App-store listing links | Independent third-party verification of "live" | **P0** |
 | One user quote per live product, attributed with permission | Converts assertion into testimony | P1 |
@@ -708,7 +708,7 @@ MetaMersist has **more real substance than its website communicates, and communi
 2. **The founder story is the strongest unused asset** — enterprise, product, applied-AI and regulated-environment experience directly explains why the products are built the way they are.
 3. **Grounding-with-citations is a genuinely differentiated position** in a market saturated with unsourced generation.
 4. **Privacy-by-architecture is provable and rare** — three concrete examples already shipped.
-5. **The shared substrate is real** — AgriInsights reuses LegalMind's architecture. That is the platform argument, already true.
+5. **The shared substrate is real** — AgriInsights reuses LegalNib's architecture. That is the platform argument, already true.
 6. **Removing claims raises credibility.** The subtraction is free and immediately effective.
 7. **The product-page voice already works** — promote it rather than write something new.
 8. **Screenshots and store links are the cheapest available proof** and don't exist yet.
@@ -721,7 +721,7 @@ MetaMersist has **more real substance than its website communicates, and communi
 
 > MetaMersist is a founder-led technology venture that finds systems where the information people need to decide well is trapped — behind an intermediary, behind expertise, behind friction — and builds products that unlock it.
 
-Shivaar, LegalMind and Flayr are named as **current expressions of the method**, never as the definition of the company. The positioning survives a fifth product in a fifth industry without a single word changing — the explicit architectural requirement of the North Star.
+Shivaar, LegalNib and Flayr are named as **current expressions of the method**, never as the definition of the company. The positioning survives a fifth product in a fifth industry without a single word changing — the explicit architectural requirement of the North Star.
 
 ### 5. Alternative positioning options
 
@@ -746,7 +746,7 @@ Company-first, founder as the reason to believe. Homepage section 06 plus a bloc
 
 ### 9. Product ecosystem structure
 
-Three tiers defined by **stage**, not industry: Tier 1 live (Shivaar, LegalMind, Flayr) · Tier 2 in development (AgriInsights) · Tier 3 shared foundation (retrieval + agents + privacy-first architecture). One identical seven-field narrative for every product. The Kisan Mitra / FarmerApp absence is an open decision — §9.4.
+Three tiers defined by **stage**, not industry: Tier 1 live (Shivaar, LegalNib, Flayr) · Tier 2 in development (AgriInsights) · Tier 3 shared foundation (retrieval + agents + privacy-first architecture). One identical seven-field narrative for every product. The Kisan Mitra / FarmerApp absence is an open decision — §9.4.
 
 ### 10. Technology narrative
 
@@ -759,7 +759,7 @@ Minimal, premium, considered, editorial, technology-driven. Typography-led; near
 ### 12. Credibility gaps
 
 Available: four live product surfaces, two shipped app-store products in named geographies, published policies, a real architecture, named integrations, a registered entity.
-To collect (P0): a defined and verified Shivaar number · LegalMind usage figures · product screenshots · app-store links · confirmed founder identity and capability list.
+To collect (P0): a defined and verified Shivaar number · LegalNib usage figures · product screenshots · app-store links · confirmed founder identity and capability list.
 To remove immediately: all GPU claims, the model count, the latency figure, the enterprise-customer claim, the live Flayr AI claim, and "15+ years" pending confirmation. Full analysis and the binding no-exaggeration rule in §11.
 
 ### 13. SEO strategy

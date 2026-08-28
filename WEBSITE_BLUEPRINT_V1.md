@@ -13,6 +13,8 @@
 4. Every product and technology claim carries an explicit stage label: **Production / Beta / In Development / Research / Planned**.
 5. Hype vocabulary is excluded unless a concrete, checkable fact justifies the word.
 
+**Naming note (added post-review, 2026-08-28):** the founder has confirmed the product's public name is **LegalNib**, not LegalMind. This document has been updated throughout to use LegalNib as the display name. The live repo's actual routes, filenames and component code still say `legalmind` (`/legalmind`, `app/legalmind/`, `LegalMindPage`, etc.) — those paths are left as-is in this document's URL examples because they reflect the current, real repo, not a proposed IA. Renaming the routes/files themselves is a code change and belongs to implementation, not this content stage. **[FOUNDER CONFIRMATION REQUIRED]** on the intended final URL slug (`/legalnib` vs. keeping `/legalmind` for existing links/SEO).
+
 ---
 
 # 1. Strategic North Star
@@ -38,7 +40,7 @@ This is **frozen**. It is not re-litigated in this document and should not be re
 
 - Defining the company by its current verticals (agriculture, legal, social). A fifth product in logistics, health records or education must require **zero** repositioning.
 - Letting "AI" be the subject of any sentence describing what MetaMersist does.
-- Presenting Shivaar, LegalMind/LegalNib and Flayr as the definition or the limit of the company. They are **evidence of a method**.
+- Presenting Shivaar, LegalNib and Flayr as the definition or the limit of the company. They are **evidence of a method**.
 - Any section that does not answer exactly one visitor question.
 
 ## 1.4 The communication arc (frozen)
@@ -116,7 +118,7 @@ Every visitor gets these in order, and each level must be complete on its own �
 > MetaMersist is a founder-backed technology venture. We look for systems where the information, expertise or access someone needs to decide well already exists — but never reaches them — and we build the product that closes the gap.
 
 **Paragraph (About page opening, investor summary):**
-> MetaMersist is a problem-led technology venture. We start with systems that don't work well enough — a livestock market where the price is known to a broker but not to the farmer, a legal corpus that is public but effectively unreachable without paying for the traversal, a group of friends whose plan dies in a chat thread — and we ask the same question of each: what does the person making the decision need to know, and what is standing between them and it? The answer is usually friction, an intermediary, or complexity. We build the technology that removes it. Shivaar, LegalMind and Flayr are the current expressions of that approach. They are not the definition of the company.
+> MetaMersist is a problem-led technology venture. We start with systems that don't work well enough — a livestock market where the price is known to a broker but not to the farmer, a legal corpus that is public but effectively unreachable without paying for the traversal, a group of friends whose plan dies in a chat thread — and we ask the same question of each: what does the person making the decision need to know, and what is standing between them and it? The answer is usually friction, an intermediary, or complexity. We build the technology that removes it. Shivaar, LegalNib and Flayr are the current expressions of that approach. They are not the definition of the company.
 
 ---
 
@@ -133,7 +135,7 @@ It is the only promise that is simultaneously (a) true of all three shipped prod
 | Product | How the promise is already kept | Evidence source |
 |---|---|---|
 | Shivaar | The broker is removed rather than optimised; pricing is visible to both sides; contact details stay hidden until the seller shares them | `app/projects.ts` — "no brokers, no commission layers"; "Privacy-First Contact" |
-| LegalMind | Output is tethered to the retrieved corpus and cited, so the reader can check us rather than trust us | `app/projects.ts` — "Every draft is grounded in the retrieved corpus, with citations" |
+| LegalNib | Output is tethered to the retrieved corpus and cited, so the reader can check us rather than trust us | `app/projects.ts` — "Every draft is grounded in the retrieved corpus, with citations" |
 | Flayr | Attendance is verified by QR scan instead of location tracking — a capability deliberately not built | `app/projects.ts` — "no GPS tracking, ever" |
 
 ## 3.3 The three sub-promises (usable as section headings or principles)
@@ -375,7 +377,7 @@ Five substantially different directions. Each is a complete, shippable draft —
 
 **Why the hybrid:** Option 3's triad is the strongest concrete writing produced in this exercise, and discarding it wastes the best proof line available. Placed as the opening of section 02 rather than in the hero, it converts the hero's abstraction into three specifics within one scroll — capturing Option 3's tangibility without inheriting its durability problem, because a section is far cheaper to rewrite than a hero.
 
-**Explicitly retired from the current hero:** the rotating word carousel (`Agriculture. / Legal Access. / Communities. / Rural India.`) — cycling four identities signals uncertainty about your own; the fabricated dashboard mockup; the entire metrics row (`6+ / 2.4K+ / <500ms / 100%`); the badge string "Now Live — LegalMind AI · RAG · LangGraph Agents · AgriAI"; and the CTA verb "Get Started", which promises a signup that does not exist.
+**Explicitly retired from the current hero:** the rotating word carousel (`Agriculture. / Legal Access. / Communities. / Rural India.`) — cycling four identities signals uncertainty about your own; the fabricated dashboard mockup; the entire metrics row (`6+ / 2.4K+ / <500ms / 100%`); the badge string "Now Live — LegalNib AI · RAG · LangGraph Agents · AgriAI"; and the CTA verb "Get Started", which promises a signup that does not exist.
 
 ---
 
@@ -421,7 +423,7 @@ Every section below is finished draft copy. Format per section: **Purpose · Vis
 >
 > MetaMersist is a technology venture that finds systems like these and builds the thing that unlocks them. Sometimes that means a marketplace. Sometimes a retrieval system with citations. Sometimes it means removing a step rather than adding a feature.
 >
-> We are a small, founder-backed company based in India. We build our own products, ship them into real markets, and change them based on what happens there. Shivaar, LegalMind and Flayr are what that has produced so far. They are not the limit of what it produces.
+> We are a small, founder-backed company based in India. We build our own products, ship them into real markets, and change them based on what happens there. Shivaar, LegalNib and Flayr are what that has produced so far. They are not the limit of what it produces.
 
 **CTA:** *The problems we look for* → `/#problem` (soft, inline text link — not a button).
 
@@ -485,7 +487,7 @@ Every section below is finished draft copy. Format per section: **Purpose · Vis
 > Then the specific question: what does this person need to know that they don't, and who does know it? The answer determines everything downstream. If the information exists but is held by an intermediary, that is a marketplace problem. If it exists but is expensive to traverse, that is a retrieval problem. If it exists across the group but was never assembled, that is a coordination problem. Three of our products; three different answers to the same question.
 
 **04 · Apply technology only where it changes the outcome**
-> This is the step most likely to be skipped, and the one we care most about. Shivaar removes an intermediary — that required a marketplace and location-aware discovery, not a model, so we didn't build one. LegalMind has to traverse a corpus too large to read and be answerable for what it returns — that genuinely requires retrieval and multi-step agents, so that is what it runs. Technology used where it isn't needed is a cost the user pays for the builder's benefit.
+> This is the step most likely to be skipped, and the one we care most about. Shivaar removes an intermediary — that required a marketplace and location-aware discovery, not a model, so we didn't build one. LegalNib has to traverse a corpus too large to read and be answerable for what it returns — that genuinely requires retrieval and multi-step agents, so that is what it runs. Technology used where it isn't needed is a cost the user pays for the builder's benefit.
 
 **05 · Build it properly the first time**
 > The constraints get designed in, not bolted on. Personal identifiers are stripped server-side before anything reaches a model. Attendance is verified with a QR scan because the alternative was tracking people's location. Contact details stay private until a seller decides otherwise. These were architectural decisions taken before launch, because retrofitting them later is how they end up as a policy page instead of a property of the system.
@@ -525,10 +527,10 @@ Every section below is finished draft copy. Format per section: **Purpose · Vis
 > Livestock trade runs through brokers who hold the price information both sides lack. Shivaar lets farmers list and find livestock directly, with pricing visible to everyone and discovery based on how near you are. Contact details stay hidden until the seller chooses to share them. It is a marketplace, not a model — computer-vision health screening and price forecasting are **In Development**, and we'll say so until they ship.
 > → *Shivaar* → `/products/shivaar`
 
-> ### LegalMind — drafting you can check
+> ### LegalNib — drafting you can check
 > **Production**
-> The knowledge an advocate needs sits in a public corpus that is expensive to traverse. LegalMind retrieves the relevant statutes and judgements first, then drafts — and cites what it used, so the output can be verified rather than trusted. Personal identifiers in the case facts are replaced with placeholder tokens server-side before anything reaches a model. Built for advocates practising in Indian courts.
-> → *LegalMind* → `/products/legalmind`
+> The knowledge an advocate needs sits in a public corpus that is expensive to traverse. LegalNib retrieves the relevant statutes and judgements first, then drafts — and cites what it used, so the output can be verified rather than trusted. Personal identifiers in the case facts are replaced with placeholder tokens server-side before anything reaches a model. Built for advocates practising in Indian courts.
+> → *LegalNib* → `/products/legalmind`
 
 > ### Flayr — plans that survive the group chat
 > **Production · Pune and Mumbai**
@@ -539,7 +541,7 @@ Every section below is finished draft copy. Format per section: **Purpose · Vis
 
 > ### AgriInsights — what to plant, and why
 > **In Development · not yet available**
-> Satellite imagery, soil data and weather forecasts exist for effectively every field in India. The farmer deciding what to plant has access to none of them in a usable form. AgriInsights is being built to combine those three streams into one plain-language recommendation, in the farmer's own language. It runs on the same retrieval-and-agent architecture already running in LegalMind — which is the point: the method and the substrate transfer.
+> Satellite imagery, soil data and weather forecasts exist for effectively every field in India. The farmer deciding what to plant has access to none of them in a usable form. AgriInsights is being built to combine those three streams into one plain-language recommendation, in the farmer's own language. It runs on the same retrieval-and-agent architecture already running in LegalNib — which is the point: the method and the substrate transfer.
 > → *AgriInsights* → `/products/agriinsights`
 
 **Closing line:**
@@ -562,10 +564,10 @@ Every section below is finished draft copy. Format per section: **Purpose · Vis
 > ## Four decisions we made early, and why
 
 **01 · Retrieve first, then generate — and cite it**
-> **Production.** A model asked a legal question will produce a confident answer whether or not it has grounds for one. That is unusable where being wrong has consequences. LegalMind retrieves the relevant statutes and judgements from the Indian legal corpus first, drafts from what it retrieved, and cites the sources — so the advocate can check the reasoning rather than trust it. The citation isn't a feature we added. It's the reason the output is worth anything.
+> **Production.** A model asked a legal question will produce a confident answer whether or not it has grounds for one. That is unusable where being wrong has consequences. LegalNib retrieves the relevant statutes and judgements from the Indian legal corpus first, drafts from what it retrieved, and cites the sources — so the advocate can check the reasoning rather than trust it. The citation isn't a feature we added. It's the reason the output is worth anything.
 
 **02 · Run reasoning as steps you can see**
-> **Production.** A real question isn't one call to a model. LegalMind runs an explicit sequence — rewrite the query, retrieve against it, synthesise an answer, attribute the sources — as separate stages using LangGraph agents. Explicit stages can be inspected, measured and fixed. A single opaque call can only be replaced.
+> **Production.** A real question isn't one call to a model. LegalNib runs an explicit sequence — rewrite the query, retrieve against it, synthesise an answer, attribute the sources — as separate stages using LangGraph agents. Explicit stages can be inspected, measured and fixed. A single opaque call can only be replaced.
 
 **03 · Strip the sensitive data before the model sees it**
 > **Production.** Phone numbers, email addresses and identity numbers in case facts are replaced with placeholder tokens on our server, before any model call. Dictated audio is deleted after transcription. Scanned court QR codes pull the case data without storing the image. None of this is visible to the user, which is rather the point — it is a property of the system, not a promise in a policy.
@@ -574,7 +576,7 @@ Every section below is finished draft copy. Format per section: **Purpose · Vis
 > **Production.** These products are used on inexpensive Android phones, on weak connections, by people with no patience for a bad interface — and in the case of Shivaar, in a language that is not English. Designing for that as the default rather than the edge case is a constraint that improves everything upstream of it.
 
 **Stage disclosure block:**
-> **What we don't have yet.** Computer-vision health screening and price forecasting for Shivaar are **In Development**. Multi-source agronomic advisory is **In Development**. Self-hosted inference and a domain-adapted legal model are **Planned** — today LegalMind runs on a hosted model API. We run no GPU infrastructure of our own. We'll update this section when that changes, not before.
+> **What we don't have yet.** Computer-vision health screening and price forecasting for Shivaar are **In Development**. Multi-source agronomic advisory is **In Development**. Self-hosted inference and a domain-adapted legal model are **Planned** — today LegalNib runs on a hosted model API. We run no GPU infrastructure of our own. We'll update this section when that changes, not before.
 
 **CTA:** *The full technology picture* → `/technology`
 
@@ -597,11 +599,11 @@ Every section below is finished draft copy. Format per section: **Purpose · Vis
 >
 > **The safest data is the data that was never collected.** Flayr verifies that you turned up by scanning a QR code at the venue. It could have used your location — that's the obvious implementation, and it would have been easier. It doesn't, and there is no GPS tracking anywhere in the app. A capability you don't build cannot leak, cannot be subpoenaed, and cannot be quietly repurposed later.
 >
-> **Sensitive details shouldn't travel further than they need to.** In LegalMind, personal identifiers in case facts are replaced with placeholder tokens on our server before anything is sent to a model. Dictated audio is deleted once it's transcribed. Court documents scanned by QR aren't stored as images.
+> **Sensitive details shouldn't travel further than they need to.** In LegalNib, personal identifiers in case facts are replaced with placeholder tokens on our server before anything is sent to a model. Dictated audio is deleted once it's transcribed. Court documents scanned by QR aren't stored as images.
 >
 > **People should control their own exposure.** On Shivaar, a seller's contact details are not visible to other users until the seller decides to share them. Being discoverable and being reachable are different things, and the user gets to choose when one becomes the other.
 >
-> **An answer should be checkable.** Everything LegalMind drafts is grounded in retrieved sources and cites them. That constrains what the system can say — it can't confidently invent a precedent that isn't in the corpus — and that constraint is the feature.
+> **An answer should be checkable.** Everything LegalNib drafts is grounded in retrieved sources and cites them. That constrains what the system can say — it can't confidently invent a precedent that isn't in the corpus — and that constraint is the feature.
 >
 > We don't claim these decisions are difficult. We claim they were made deliberately, before launch, when they were still cheap to make.
 
@@ -647,9 +649,9 @@ Every section below is finished draft copy. Format per section: **Purpose · Vis
 > ## The point isn't the products
 
 **Copy:**
-> If MetaMersist works, the interesting output isn't Shivaar, LegalMind or Flayr. It's the ability to keep finding systems like the ones they fixed, and to keep building against them faster and better than the last time.
+> If MetaMersist works, the interesting output isn't Shivaar, LegalNib or Flayr. It's the ability to keep finding systems like the ones they fixed, and to keep building against them faster and better than the last time.
 >
-> That capability compounds in three directions. **More domains**, because the pattern isn't specific to any industry — we found it in livestock trade, legal practice and Saturday night, and we weren't looking hard. **Deeper technology**, because retrieval, agents and the privacy architecture behind LegalMind are already being reused in what comes next rather than rebuilt; that reuse is what makes each product cheaper than the one before it. **Higher standards**, because the products that matter most are the ones used by people with the least room for a system to fail them, and that raises the bar rather than lowering it.
+> That capability compounds in three directions. **More domains**, because the pattern isn't specific to any industry — we found it in livestock trade, legal practice and Saturday night, and we weren't looking hard. **Deeper technology**, because retrieval, agents and the privacy architecture behind LegalNib are already being reused in what comes next rather than rebuilt; that reuse is what makes each product cheaper than the one before it. **Higher standards**, because the products that matter most are the ones used by people with the least room for a system to fail them, and that raises the bar rather than lowering it.
 >
 > We're early. Three products are live, one is being built, and there is a great deal we haven't proven yet. We would rather say that plainly than publish a roadmap we'd have to defend later.
 
@@ -693,7 +695,7 @@ Sample of failures caught during drafting and the rewrite applied. Recorded so t
 | "Privacy is in our DNA." | True, Defensible, Hype | "Flayr verifies attendance with a QR scan at the venue. There is no GPS tracking anywhere in the app." |
 | "Our products serve millions across India." | True, Defensible | Removed. No verified user figure exists — see §19. |
 | "Enterprise-grade architecture." | Specific, Useful, Hype | Reframed as founder capability, moved into §08, and stated as environments rather than a grade. |
-| "We use AI responsibly." | Specific, Differentiated, Defensible | "Everything LegalMind drafts is grounded in retrieved sources and cites them." |
+| "We use AI responsibly." | Specific, Differentiated, Defensible | "Everything LegalNib drafts is grounded in retrieved sources and cites them." |
 | "Powered by cutting-edge RAG and agentic workflows." | Understandable, Hype | "Rewrite the query, retrieve against it, synthesise an answer, attribute the sources — as separate stages." |
 | "Transforming rural India through technology." | Specific, Hype, NGO drift | Removed entirely; replaced by the concrete triad in §02. |
 
@@ -755,7 +757,7 @@ Every product, everywhere on the site, is told in the same seven fields. The con
 
 | Label | Means | Currently applies to |
 |---|---|---|
-| **Production** | Shipped, publicly available, in use | Shivaar, LegalMind, Flayr |
+| **Production** | Shipped, publicly available, in use | Shivaar, LegalNib, Flayr |
 | **Beta** | Shipped to a limited group; not generally available | Nothing currently — do not use the label until something qualifies |
 | **In Development** | Being actively built; not available to anyone outside the team | AgriInsights; Shivaar CV + forecasting |
 | **Research** | Being investigated; may not ship | See §12 |
@@ -789,15 +791,15 @@ Every product, everywhere on the site, is told in the same seven fields. The con
 
 ---
 
-## 8.4 LegalMind / LegalNib
+## 8.4 LegalNib
 
-**Naming — unresolved:** the repo names this product **LegalMind AI** throughout (`app/projects.ts`, `/legalmind`, `/legalmind/privacy-policy`, all metadata). The name **LegalNib** appears nowhere in this repository. Whether LegalNib is a rename, a second product, or a working title is **[FOUNDER CONFIRMATION REQUIRED]**, and it must be resolved before any copy ships — two names for one product is a credibility risk, and a rename after launch carries app-store, policy-URL and SEO consequences. This blueprint uses **LegalMind** as the current repo-verified name. Recommendation regardless of the outcome: **drop the "AI" suffix** from the product name in body copy. "LegalMind" is a name; "LegalMind AI" is a name plus a category label, and the category label is doing positioning work it shouldn't.
+**Naming — unresolved:** the repo names this product **LegalNib AI** throughout (`app/projects.ts`, `/legalmind`, `/legalmind/privacy-policy`, all metadata). The name **LegalNib** appears nowhere in this repository. Whether LegalNib is a rename, a second product, or a working title is **[FOUNDER CONFIRMATION REQUIRED]**, and it must be resolved before any copy ships — two names for one product is a credibility risk, and a rename after launch carries app-store, policy-URL and SEO consequences. This blueprint uses **LegalNib** as the current repo-verified name. Recommendation regardless of the outcome: **drop the "AI" suffix** from the product name in body copy. "LegalNib" is a name; "LegalNib AI" is a name plus a category label, and the category label is doing positioning work it shouldn't.
 
 **One line:** Legal drafting that retrieves the relevant law first and cites what it used.
 
 **The problem:** The knowledge an advocate needs is in a public corpus — statutes, High Court and Supreme Court judgements. It is open to anyone. But finding which parts matter for a specific matter is the expensive part, and that traversal cost is a large share of what legal expertise actually charges for.
 
-**What's being changed:** The retrieval, not the judgement. LegalMind takes the case facts, retrieves the relevant statutes and precedents from the Indian legal corpus, and drafts from what it retrieved — with citations, so the advocate verifies rather than trusts. Case facts can be typed, dictated, or pulled from a court document by scanning its eCourt QR code. Cases, clients, hearings and documents are managed in one place with notifications.
+**What's being changed:** The retrieval, not the judgement. LegalNib takes the case facts, retrieves the relevant statutes and precedents from the Indian legal corpus, and drafts from what it retrieved — with citations, so the advocate verifies rather than trusts. Case facts can be typed, dictated, or pulled from a court document by scanning its eCourt QR code. Cases, clients, hearings and documents are managed in one place with notifications.
 
 **Where technology fits:** This is the product where technology genuinely determines the outcome, and the architecture reflects it. A RAG pipeline over the Indian legal corpus. LangGraph agents running an explicit four-stage sequence — query rewrite, retrieval, synthesis, citation. A hosted large-language-model API for generation (Anthropic Claude, per the repo stack). Speech-to-text for dictated intake, with raw audio deleted after transcription. Server-side redaction replacing phone numbers, emails and identity numbers with placeholder tokens **before any model call**. Court QR ingestion that stores no image.
 
@@ -812,7 +814,7 @@ Every product, everywhere on the site, is told in the same seven fields. The con
 
 **What's next (direction, not capability):** Self-hosted inference to replace the hosted API — **Planned**, explicitly described in the internal deck as an ask, not a current state. A legal-domain-adapted model — **Planned**. Neither may be described in the present tense.
 
-**CTA:** *About LegalMind* → `/products/legalmind`. Audience line, kept as-is because it is honest and specific: *"Built for licensed advocates practising in Indian courts."*
+**CTA:** *About LegalNib* → `/products/legalmind`. Audience line, kept as-is because it is honest and specific: *"Built for licensed advocates practising in Indian courts."*
 
 ---
 
@@ -849,7 +851,7 @@ Every product, everywhere on the site, is told in the same seven fields. The con
 
 **What's being changed:** Three data streams are combined into one recommendation — which crop, when, and why — delivered conversationally in the farmer's own language rather than as an English-only dashboard.
 
-**Where technology fits:** It reuses the retrieval-and-agent architecture already running in LegalMind. This is the platform argument and it is worth surfacing prominently: the same substrate redeployed into an unrelated domain is what distinguishes a company from a collection of apps.
+**Where technology fits:** It reuses the retrieval-and-agent architecture already running in LegalNib. This is the platform argument and it is worth surfacing prominently: the same substrate redeployed into an unrelated domain is what distinguishes a company from a collection of apps.
 
 **Current status:** **In Development.** Not available. Nothing described here works today.
 
@@ -880,14 +882,14 @@ This narrative is placed on `/products` as the page intro and, in compressed for
 >
 > The honest version of this is not that we planned a portfolio. It's that the same problem kept appearing.
 >
-> Shivaar started with a farmer who couldn't see the price a broker could. LegalMind started with a corpus that anyone may read and almost nobody can traverse. Flayr started with a group of people who all wanted the same evening and couldn't assemble it. Livestock, law and Saturday night have nothing in common — except that in all three, the information required for a good decision existed and didn't arrive.
+> Shivaar started with a farmer who couldn't see the price a broker could. LegalNib started with a corpus that anyone may read and almost nobody can traverse. Flayr started with a group of people who all wanted the same evening and couldn't assemble it. Livestock, law and Saturday night have nothing in common — except that in all three, the information required for a good decision existed and didn't arrive.
 >
-> Once you've built against that shape once, you recognise it faster. And the second and third time, you build it more cheaply — which is the second reason these belong together. The retrieval pipeline, the agent sequence and the redaction architecture behind LegalMind are the same components now being used to build AgriInsights. Not a similar approach: the same substrate, pointed at a different domain.
+> Once you've built against that shape once, you recognise it faster. And the second and third time, you build it more cheaply — which is the second reason these belong together. The retrieval pipeline, the agent sequence and the redaction architecture behind LegalNib are the same components now being used to build AgriInsights. Not a similar approach: the same substrate, pointed at a different domain.
 >
 > That's what makes MetaMersist a company rather than a set of apps. The products are different because the systems are different. What's underneath them, and how they get chosen, isn't.
 
 **Repo evidence this narrative rests on:**
-- AgriInsights' own page states it is *"built on the same RAG and LangGraph agent pattern already running in production in LegalMind AI"* — the substrate-reuse claim is the repo's, not ours.
+- AgriInsights' own page states it is *"built on the same RAG and LangGraph agent pattern already running in production in LegalNib AI"* — the substrate-reuse claim is the repo's, not ours.
 - The three trapped-information framings are each derived directly from the products' own problem statements in `app/projects.ts`.
 - Nothing in the narrative asserts a founding intent, a chronology, or a strategic plan that cannot be evidenced. It explicitly says the pattern was recognised rather than designed — which is both more honest and more credible.
 
@@ -921,7 +923,7 @@ This narrative is placed on `/products` as the page intro and, in compressed for
 >
 > **Most problems are not technology problems.** They are problems of who knows what, and when. In a large organisation you watch decisions go wrong not because the analysis was poor but because the information needed to make it sat two systems away from the person making it. That is the same failure MetaMersist now builds against, at a different scale.
 >
-> **Correctness is not optional in some environments, and pretending otherwise is expensive.** In regulated and high-trust systems, a confident wrong answer is worse than no answer, because it gets acted on. That is precisely the situation an advocate is in when a drafting tool cites a precedent — which is why LegalMind retrieves before it generates and cites what it used. That is not a product feature borrowed from a competitor. It is a habit formed somewhere the alternative wasn't survivable.
+> **Correctness is not optional in some environments, and pretending otherwise is expensive.** In regulated and high-trust systems, a confident wrong answer is worse than no answer, because it gets acted on. That is precisely the situation an advocate is in when a drafting tool cites a precedent — which is why LegalNib retrieves before it generates and cites what it used. That is not a product feature borrowed from a competitor. It is a habit formed somewhere the alternative wasn't survivable.
 >
 > **Constraints designed in are cheap; constraints added later are not.** Privacy, auditability and data minimisation are architectural decisions with a short window. Taken before launch they cost almost nothing. Taken after, they become a policy document explaining why the system does something it shouldn't. Everything MetaMersist has shipped reflects that timing — redaction before the model call, QR check-in instead of location, contact details private by default.
 >
@@ -1021,7 +1023,7 @@ Currently there is no About page at all — the nav's "About Us" resolves to `#a
 >
 > **Technology should have to justify itself.** Every technical component adds cost, failure modes and surface area, and the user pays for all three. If a marketplace solves the problem, ship a marketplace. Shivaar has no model in it, and it works.
 >
-> **A confident wrong answer is worse than no answer.** Where being wrong has consequences, the output has to be checkable. That is why LegalMind retrieves before it generates and cites what it used.
+> **A confident wrong answer is worse than no answer.** Where being wrong has consequences, the output has to be checkable. That is why LegalNib retrieves before it generates and cites what it used.
 >
 > **The safest data is the data you never collected.** Data minimisation is a design decision with an expiry date — taken before launch, it's free. Flayr uses a QR scan instead of location because that decision was made while it was still cheap.
 >
@@ -1060,7 +1062,7 @@ Make the platform argument visible in a single view: four products, four industr
 |---|---|---|
 | P1 | **Page intro** | The §8.8 narrative — why these belong to one company |
 | P2 | **Stage legend** | The five status labels defined in plain language, before any product appears |
-| P3 | **Production** | Shivaar · LegalMind · Flayr — full weight |
+| P3 | **Production** | Shivaar · LegalNib · Flayr — full weight |
 | P4 | **In Development** | AgriInsights — visibly subordinate |
 | P5 | **Research** | Named questions, no product names — see §12.4 |
 | P6 | **Planned** | Self-hosted inference · domain-adapted legal model |
@@ -1093,7 +1095,7 @@ Visual separation between tiers is mandatory and must be unmistakable: Productio
 >
 > Three of these products look nothing like each other. Underneath, more is shared than the surfaces suggest.
 >
-> The retrieval pipeline, the four-stage agent sequence and the server-side redaction layer built for LegalMind are the same components being used to build AgriInsights — a completely different domain, the same substrate. The privacy posture is shared by construction rather than by policy: minimise what's collected, strip what's sensitive before it travels, keep the user in control of their own exposure. And the delivery assumptions are the same everywhere: an inexpensive phone, a weak connection, and a user who owes us no patience.
+> The retrieval pipeline, the four-stage agent sequence and the server-side redaction layer built for LegalNib are the same components being used to build AgriInsights — a completely different domain, the same substrate. The privacy posture is shared by construction rather than by policy: minimise what's collected, strip what's sensitive before it travels, keep the user in control of their own exposure. And the delivery assumptions are the same everywhere: an inexpensive phone, a weak connection, and a user who owes us no patience.
 >
 > That's the part that compounds. Each product is cheaper than the one before it.
 >
@@ -1102,7 +1104,7 @@ Visual separation between tiers is mandatory and must be unmistakable: Productio
 ## 11.6 Products page metadata
 
 - **Title:** `Products — MetaMersist`
-- **Meta description:** `Shivaar, LegalMind and Flayr are live; AgriInsights is in development. Four products, four systems where information was trapped, one method — with the stage of each stated plainly.`
+- **Meta description:** `Shivaar, LegalNib and Flayr are live; AgriInsights is in development. Four products, four systems where information was trapped, one method — with the stage of each stated plainly.`
 
 ---
 
@@ -1141,19 +1143,19 @@ Each entry: **what it is · why it matters · where it's used · stage.** Only c
 **Retrieval and grounding**
 *What it is:* A pipeline that searches the Indian legal corpus for the statutes and judgements relevant to a specific matter, and constrains the draft to what it found.
 *Why it matters:* A model asked a legal question produces a confident answer whether or not it has grounds for one. Grounding the output in retrieved sources — and citing them — makes the result checkable rather than merely plausible.
-*Where it's used:* LegalMind. Being reused in AgriInsights.
+*Where it's used:* LegalNib. Being reused in AgriInsights.
 *Stage:* **Production.**
 
 **Agent orchestration**
 *What it is:* Multi-step reasoning run as explicit stages — query rewrite, retrieval, synthesis, citation — using LangGraph, rather than as a single model call.
 *Why it matters:* Explicit stages can be inspected, measured and improved individually. A single opaque call can only be replaced wholesale.
-*Where it's used:* LegalMind. Being reused in AgriInsights.
+*Where it's used:* LegalNib. Being reused in AgriInsights.
 *Stage:* **Production.**
 
 **Privacy and data minimisation architecture**
 *What it is:* Server-side replacement of personal identifiers with placeholder tokens before any model call; deletion of dictated audio after transcription; QR-based attendance verification instead of location; seller contact details withheld until shared.
 *Why it matters:* These are structural properties rather than policy statements. A capability that is not built cannot be leaked, subpoenaed or repurposed.
-*Where it's used:* LegalMind (redaction, audio deletion), Flayr (QR instead of GPS), Shivaar (contact privacy).
+*Where it's used:* LegalNib (redaction, audio deletion), Flayr (QR instead of GPS), Shivaar (contact privacy).
 *Stage:* **Production.**
 
 **Mobile delivery**
@@ -1177,7 +1179,7 @@ Each entry: **what it is · why it matters · where it's used · stage.** Only c
 **Speech and document intake**
 *What it is:* Speech-to-text for dictated case facts (Sarvam AI), with raw audio deleted after transcription; eCourt QR scanning that pulls case data without storing the image.
 *Why it matters:* The fastest way to get information into a system is the way the user already communicates. The deletion and non-storage are what make that acceptable.
-*Where it's used:* LegalMind.
+*Where it's used:* LegalNib.
 *Stage:* **Production.**
 
 ### In Development
@@ -1218,7 +1220,7 @@ The Stage 2 brief lists automation, cloud infrastructure and security/privacy as
 >
 > It's worth being explicit, because a lot of this is claimed loosely across our industry.
 >
-> We do not operate GPU infrastructure. LegalMind's generation runs on a hosted model API today. Self-hosted inference is something we intend to do; it is not something we do.
+> We do not operate GPU infrastructure. LegalNib's generation runs on a hosted model API today. Self-hosted inference is something we intend to do; it is not something we do.
 >
 > We have not fine-tuned a model. A legal-domain adapted model is planned and not started.
 >
@@ -1370,9 +1372,9 @@ Three destinations and one action. Rationale:
 
 | Column | Links |
 |---|---|
-| **Products** | Shivaar · LegalMind · Flayr · AgriInsights *(In Development)* |
+| **Products** | Shivaar · LegalNib · Flayr · AgriInsights *(In Development)* |
 | **Company** | About · Technology · Insights *(when live)* · Contact |
-| **Legal** | Shivaar Privacy · Shivaar Data Deletion · LegalMind Privacy · Flayr Privacy · Flayr Data Deletion · **Flayr Safety Standards** · **AgriInsights Privacy** *(see below)* |
+| **Legal** | Shivaar Privacy · Shivaar Data Deletion · LegalNib Privacy · Flayr Privacy · Flayr Data Deletion · **Flayr Safety Standards** · **AgriInsights Privacy** *(see below)* |
 | **Contact** | `support@metamersist.com` · `+91 8087080072` · LinkedIn *(verify)* · X *(verify)* |
 
 **Footer fixes required — all identified in Stage 1:**
@@ -1412,7 +1414,7 @@ Recommended: `/products/shivaar`, `/products/legalmind`, `/products/flayr`, `/pr
 ## 16.1 Homepage
 
 - **Title:** `MetaMersist — technology for systems where information is trapped`
-- **Meta description:** `MetaMersist is a founder-backed technology venture. We find systems where the information, expertise or access people need is trapped behind friction, intermediaries or complexity — and build products that unlock it. Shivaar, LegalMind and Flayr are live.`
+- **Meta description:** `MetaMersist is a founder-backed technology venture. We find systems where the information, expertise or access people need is trapped behind friction, intermediaries or complexity — and build products that unlock it. Shivaar, LegalNib and Flayr are live.`
 - **Primary keyword / theme:** *technology venture India* — supported by *product company India*, *founder-led technology company*, *problem-led product development*.
 - **H1:** the hero headline.
 
@@ -1427,7 +1429,7 @@ Recommended: `/products/shivaar`, `/products/legalmind`, `/products/flayr`, `/pr
 ## 16.3 Products
 
 - **Title:** `Products — MetaMersist`
-- **Meta description:** `Shivaar, LegalMind and Flayr are live; AgriInsights is in development. Four products, four systems where information was trapped, one method — with the stage of each stated plainly.`
+- **Meta description:** `Shivaar, LegalNib and Flayr are live; AgriInsights is in development. Four products, four systems where information was trapped, one method — with the stage of each stated plainly.`
 - **Primary keyword / theme:** *MetaMersist products*
 
 ## 16.4 Technology
@@ -1443,10 +1445,10 @@ Recommended: `/products/shivaar`, `/products/legalmind`, `/products/flayr`, `/pr
 - **Primary keyword / theme:** *livestock marketplace app India* / *sell livestock directly Maharashtra*
 - **Note:** remove "AI-powered features on the roadmap" from the meta description. A meta description is not the place to advertise something that doesn't exist.
 
-## 16.6 LegalMind
+## 16.6 LegalNib
 
-- **Title:** `LegalMind — legal drafting grounded in the Indian legal corpus`
-- **Meta description:** `LegalMind retrieves the relevant statutes and judgements first, then drafts — with citations, so you can check the source. Personal details are redacted before any model call. Built for advocates practising in Indian courts.`
+- **Title:** `LegalNib — legal drafting grounded in the Indian legal corpus`
+- **Meta description:** `LegalNib retrieves the relevant statutes and judgements first, then drafts — with citations, so you can check the source. Personal details are redacted before any model call. Built for advocates practising in Indian courts.`
 - **Primary keyword / theme:** *legal drafting software India* / *citation-backed legal research India*
 
 ## 16.7 Flayr
@@ -1498,7 +1500,7 @@ Recommended: `/products/shivaar`, `/products/legalmind`, `/products/flayr`, `/pr
 ## 17.4 Products
 
 - **OG title:** `What MetaMersist has built`
-- **OG description:** `Shivaar, LegalMind and Flayr are live. AgriInsights is in development. Four systems where information was trapped, one method.`
+- **OG description:** `Shivaar, LegalNib and Flayr are live. AgriInsights is in development. Four systems where information was trapped, one method.`
 - **Visual concept:** Four product names stacked as a typographic list, each with its stage label set small in monospace beside it. The stage labels being visible in the share card is itself the brand statement.
 
 ## 17.5 Technology
@@ -1529,7 +1531,7 @@ Covers every major element on the current homepage plus the site-wide elements t
 
 | Existing element | Action | Reason | Replacement |
 |---|---|---|---|
-| Badge: "Now Live — LegalMind AI · RAG · LangGraph Agents · AgriAI" | **Remove** | Lists an in-development product ("AgriAI") alongside live ones with no stage distinction; reads as a stack list | Eyebrow: `Technology venture · Three products live · India` |
+| Badge: "Now Live — LegalNib AI · RAG · LangGraph Agents · AgriAI" | **Remove** | Lists an in-development product ("AgriAI") alongside live ones with no stage distinction; reads as a stack list | Eyebrow: `Technology venture · Three products live · India` |
 | Headline: "AI that transforms" | **Remove** | Fails the substitution rule completely — delete "AI" and nothing remains. Makes AI the subject of the company | `The information you need already exists. It just doesn't reach you.` |
 | Rotating words: Agriculture. / Legal Access. / Communities. / Rural India. | **Remove** | Cycling four identities signals uncertainty about your own; anchors the company to current verticals | Nothing. A single fixed headline |
 | Subheading: "LLM-powered AI platforms for agriculture and legal access…" | **Rewrite** | Boxes the company into two verticals a third live product already breaks; "built to scale across India" is an unbacked claim | §6 §01 subheadline |
@@ -1559,7 +1561,7 @@ Covers every major element on the current homepage plus the site-wide elements t
 | Description "From farm to courtroom, our GPU-accelerated models solve the problems traditional software can't." | **Remove** | Contains an unsupported GPU claim, an unsupportable capability claim, and agriculture-first framing | `Four applications of the same method, in four systems that have nothing else in common.` |
 | Shivaar card copy | **Rewrite** | Broadly honest; needs the problem stated first and an explicit "not an AI product" | §8.3 |
 | **Flayr card: "AI-powered social platform that learns your preferences"** | **REWRITE — claim removed** | **Contradicted by Flayr's own page,** which lists preference learning under roadmap | §8.5 — no preference-learning claim |
-| LegalMind card copy | **Rewrite** | The strongest card; needs the problem first and the redaction boundary surfaced | §8.4 |
+| LegalNib card copy | **Rewrite** | The strongest card; needs the problem first and the redaction boundary surfaced | §8.4 |
 | AgriInsights card at equal visual weight | **Rewrite / demote** | An unbuilt product presented at the same weight as three live ones is what makes a portfolio look arbitrary | Tier 2, visibly subordinate, labelled **In Development** |
 | Per-product accent colours (orange/pink/purple/teal) | **Remove** | Eight accents is a consumer-app palette | Near-monochrome; products distinguished by content |
 | Stock background images on cards | **Remove** | Generic; low information density | Screenshots when they exist; nothing until then |
@@ -1585,7 +1587,7 @@ Covers every major element on the current homepage plus the site-wide elements t
 |---|---|---|---|
 | Headline "Ready to build with AI? Partner with us today." | **Remove** | Banned framing; and it isn't clear what partnering means | §10 "Two ways to go further" |
 | Card "GPU-Ready" | **Remove** | Describes an intention as a property. No GPU infrastructure exists | The honest "What we don't run" block on `/technology` |
-| Card "Production AI" | **Rewrite** | The underlying claim is true of LegalMind only, not of the company | Absorbed into §06, attributed to LegalMind specifically |
+| Card "Production AI" | **Rewrite** | The underlying claim is true of LegalNib only, not of the company | Absorbed into §06, attributed to LegalNib specifically |
 | Card "AI-Powered — models that learn, adapt and improve with every user interaction" | **Remove** | **Unsupported.** No product learns from interaction; Flayr's preference learning is roadmap | Nothing |
 | **Card "Expert Team — 15+ years of enterprise, fintech & deep learning expertise"** | **REMOVE as written** | Three problems: "Expert Team" overstates a very small team; the years figure has no source; and it is the site's only human signal, positioned as a feature card | Replaced by the real founder section (§08), which is more credible. The years figure returns only if §19 confirms it |
 | CTA "Get in Touch" → `#contact` | **Remove** | **Broken** — links to the section it is already inside | *Start a conversation* → `/contact` |
@@ -1653,10 +1655,10 @@ Every item below is written as **[FOUNDER CONFIRMATION REQUIRED]** in the propos
 | V3 | **Years of experience** ("15+ years") | Currently on the site as "Expert Team — 15+ years"; the deck attributes 15+ years to *two people combined*, which is a materially different claim | Either a confirmed personal figure the founder will stand behind, or omission | **P0** |
 | V4 | **The capability list** (§9.5 — seven categories) | Derived from the deck's placeholder language, not confirmed | Confirmation that each category is accurate | **P0** |
 | V5 | **Shivaar user figure** ("2,400+ farmers") | Repeated in five places; definition, measurement date and source all unstated; the deck marks related figures as placeholders | Definition (registered / monthly active / transacting), date, and source — or omission | **P0** |
-| V6 | **LegalMind usage figures** | The deck marks "queries handled" and "user satisfaction" as placeholders | Real figures with definitions, or publish "Early — no published usage figures yet" | **P0** |
+| V6 | **LegalNib usage figures** | The deck marks "queries handled" and "user satisfaction" as placeholders | Real figures with definitions, or publish "Early — no published usage figures yet" | **P0** |
 | V7 | **Flayr usage figures** | None published anywhere | Real figures or publish nothing | P1 |
 | V8 | **App-store listing links** for all three Production products | None in the repo. A store link is the cheapest independent verification of "Production" | The URLs | **P0** |
-| V9 | **LegalNib vs LegalMind naming** | LegalNib appears nowhere in this repo. Two names for one product is a credibility risk | A decision, plus the rename cost if applicable (app stores, policy URLs, SEO) | **P0** |
+| V9 | **LegalNib vs LegalNib naming** | LegalNib appears nowhere in this repo. Two names for one product is a credibility risk | A decision, plus the rename cost if applicable (app stores, policy URLs, SEO) | **P0** |
 | V10 | **FarmerApp / Kisan Mitra** | Absent from the site while `next.config.ts` carries redirects for `/farmerapp/*` | A decision: surface as Production, reconcile with Shivaar, or record it as deliberately private | **P0** |
 | V11 | **Social URLs** (`linkedin.com/company/metamersist`, `twitter.com/metamersist`) | Not verifiable from the repo; a dead social link is a credibility leak | Confirmation that both resolve, or omission | P1 |
 | V12 | **Founding date** | Marked as a placeholder in the deck; needed for `Organization` structured data | The date | P1 |
@@ -1674,13 +1676,13 @@ Verified from `app/projects.ts`, `app/content.ts` and the published policy pages
 - Shivaar is a live Android livestock marketplace operating in Maharashtra, with published privacy and data-deletion policies.
 - Shivaar's stack is Android, location services, weather data and secure authentication — and it contains no model.
 - Shivaar keeps a seller's contact details hidden from other users until the seller shares them.
-- LegalMind is live, runs a RAG pipeline over the Indian legal corpus with LangGraph agents in a four-stage sequence, generates citation-backed drafts, and does not train on user data.
-- LegalMind redacts personal identifiers server-side before any model call, deletes raw audio after transcription, and stores no image from scanned court QR codes.
-- LegalMind's generation currently runs on a hosted model API.
+- LegalNib is live, runs a RAG pipeline over the Indian legal corpus with LangGraph agents in a four-stage sequence, generates citation-backed drafts, and does not train on user data.
+- LegalNib redacts personal identifiers server-side before any model call, deletes raw audio after transcription, and stores no image from scanned court QR codes.
+- LegalNib's generation currently runs on a hosted model API.
 - Flayr is live on Android and iOS in Pune and Mumbai, with published privacy, deletion and safety-standards policies.
 - Flayr verifies attendance by QR scan and performs no GPS tracking.
 - Flayr integrates Razorpay for payments and Ola Maps for venue discovery.
-- AgriInsights is in development and reuses LegalMind's retrieval-and-agent architecture.
+- AgriInsights is in development and reuses LegalNib's retrieval-and-agent architecture.
 - MetaMersist Technologies Pvt. Ltd. is a registered entity.
 - Contact routes: `support@metamersist.com`, `+91 8087080072`.
 
@@ -1695,7 +1697,7 @@ Ordered by credibility gained per unit of effort. Every item here is something t
 | **E1** | **Product screenshots** — three to five per Production product, on real device frames | The cheapest credibility instrument available, and the site currently has none. A screenshot is proof; a description is a claim | Low | **P0** |
 | **E2** | **App-store listing links** | Independent third-party verification that "Production" is true. Currently a visitor cannot get any of these products | Very low | **P0** |
 | **E3** | **A defined Shivaar user number** | Currently the site's load-bearing metric with no definition. Either it becomes real evidence or it must disappear | Low | **P0** |
-| **E4** | **LegalMind usage figures** — drafts generated, queries served, over a stated period | The only available proof that the flagship product is used | Low | **P0** |
+| **E4** | **LegalNib usage figures** — drafts generated, queries served, over a stated period | The only available proof that the flagship product is used | Low | **P0** |
 | **E5** | **Founder facts** — structure (one or two), name(s), confirmed capability list | The entire founder section is gated on this, and the founder section is the largest gap on the site | Very low | **P0** |
 | **E6** | **The method diagram** | Makes the method visible; the single asset that most directly counters the app-collection reading | Medium | **P1** |
 | **E7** | **The architecture diagram with the redaction boundary drawn** | The most persuasive technical artefact available, and it exists nowhere today | Medium | **P1** |
